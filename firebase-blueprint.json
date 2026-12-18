@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "A restaurant menu category such as Starters, Soups, Chinese, or Thai.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Category display name in English."
+        },
+        "nameUr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Category display name in Urdu."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "description": "Short English subtitle for the category."
+        },
+        "descriptionUr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Short Urdu subtitle for the category."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering integer (0-999)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when category was updated."
+        }
+      },
+      "required": ["name", "sortOrder", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A single menu dish with PKR pricing for Single and optional Family serving sizes.",
+      "type": "object",
+      "properties": {
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document ID of the parent category."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Dish name in English."
+        },
+        "nameUr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Dish name in Urdu."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 320,
+          "description": "Short dish description in English."
+        },
+        "descriptionUr": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400,
+          "description": "Short dish description in Urdu."
+        },
+        "singlePrice": {
+          "type": "number",
+          "description": "Single serving price in PKR (0-100000)."
+        },
+        "familyPrice": {
+          "type": "number",
+          "description": "Optional Family serving (3-4 people) price in PKR, or null if not offered."
+        },
+        "protein": {
+          "type": "string",
+          "enum": ["chicken", "prawns", "fish", "vegetarian", "egg", "mixed"],
+          "description": "Primary dietary or protein filter tag."
+        },
+        "badge": {
+          "type": "string",
+          "enum": ["", "Best Seller", "Chef's Special", "Spicy", "New"],
+          "description": "Optional editorial highlight label."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional local asset or HTTPS image URL."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the dish is currently available to order."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the dish is highlighted on the home page."
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display ordering integer within the category."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update."
+        }
+      },
+      "required": ["categoryId", "name", "singlePrice", "protein", "available", "featured", "sortOrder", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public restaurant configuration managed by the owner (contact info, banner, hours, delivery zones).",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "addressUr": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "phonePrimary": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "phoneSecondary": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "minLength": 10, "maxLength": 20, "pattern": "^[0-9]+$" },
+        "emailPrimary": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "emailSecondary": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "openTime": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$", "maxLength": 5 },
+        "closeTime": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$", "maxLength": 5 },
+        "closedDay": { "type": "string", "enum": ["None", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] },
+        "bannerEnabled": { "type": "boolean" },
+        "bannerText": { "type": "string", "maxLength": 200 },
+        "bannerTextUr": { "type": "string", "maxLength": 260 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "googleReviewUrl": { "type": "string", "maxLength": 400 },
+        "deliveryZones": { "type": "array", "description": "Up to 15 configurable delivery zones with name, fee, minOrder, and eta." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "address", "phonePrimary", "whatsappNumber", "emailPrimary", "openTime", "closeTime", "closedDay", "bannerEnabled", "deliveryZones", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Photo entry displayed in the café gallery.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleUr": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Food", "Café", "Events"] },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "alt": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "imageUrl", "alt", "sortOrder", "updatedAt"]
+    },
+    "GuestReview": {
+      "title": "GuestReview",
+      "description": "Owner-curated customer testimonial or verified Google review excerpt.",
+      "type": "object",
+      "properties": {
+        "author": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "source": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "rating": { "type": "number", "description": "Integer rating from 1 to 5." },
+        "quote": { "type": "string", "minLength": 4, "maxLength": 500 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["author", "source", "rating", "quote", "published", "updatedAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Customer order submitted before launching WhatsApp (contains customer PII; readable only by verified staff/owners).",
+      "type": "object",
+      "properties": {
+        "orderRef": { "type": "string", "minLength": 4, "maxLength": 32, "pattern": "^[A-Z0-9\\-]+$" },
+        "orderType": { "type": "string", "enum": ["delivery", "takeaway", "dine-in"] },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "deliveryZone": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 300 },
+        "landmark": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array", "description": "1 to 30 ordered line items (itemId, name, size, qty, unitPrice)." },
+        "subtotalPkr": { "type": "number" },
+        "deliveryFeePkr": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "confirmed", "preparing", "out_for_delivery", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderRef", "orderType", "customerName", "customerPhone", "items", "subtotalPkr", "deliveryFeePkr", "totalPkr", "status", "createdAt", "updatedAt"]
+    },
+    "BookingRequest": {
+      "title": "BookingRequest",
+      "description": "Table reservation or group/event booking request (contains PII; readable only by staff/owners).",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "time": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$", "maxLength": 5 },
+        "guests": { "type": "number", "description": "Number of guests (1-80)." },
+        "occasion": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "declined", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "phone", "date", "time", "guests", "occasion", "status", "createdAt", "updatedAt"]
+    },
+    "EnquiryRecord": {
+      "title": "EnquiryRecord",
+      "description": "Contact form message submitted by a visitor (contains PII; readable only by staff/owners).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "message", "status", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Role-based access record keyed by lowercase verified email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "active": { "type": "boolean" },
+        "addedBy": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "active", "addedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Publicly readable menu categories; owner-only writes."
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable menu dishes; owner full write; staff may toggle availability only."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Single public settings document at /settings/public; owner-only writes."
+    },
+    "/gallery/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Publicly readable gallery photos; owner-only writes."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/GuestReview" },
+      "description": "Publicly readable owner-curated guest reviews; owner-only writes."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "WhatsApp order log. Public create with strict validation; read/update restricted to verified staff/owner; delete owner-only."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRequest" },
+      "description": "Table and event booking requests. Public create with strict validation; read/update restricted to verified staff/owner; delete owner-only."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/EnquiryRecord" },
+      "description": "Contact form messages. Public create with strict validation; read/update restricted to verified staff/owner; delete owner-only."
+    },
+    "/staff/{staffEmail}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "RBAC directory keyed by lowercase email. Owners manage all records; a verified user may read only their own document."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Maza Wok – Chinese & Thai Café",
+  "description": "Chinese and Thai café in RTA Plaza, G-15 Markaz, Islamabad. Browse our full menu in PKR, order via WhatsApp for delivery or takeaway, reserve a table, and manage menu updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
