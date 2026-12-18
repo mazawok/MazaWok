@@ -85,21 +85,23 @@ export const MenuPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#F6F3EC] min-h-screen">
+    <div className="bg-canvas min-h-screen">
       {/* Page header */}
-      <section className="bg-[#1B3738] text-[#FAF7F0] py-12 md:py-16">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <section className="bg-band-deep text-[#FAF7F0] border-b border-transparent dark:border-line py-7 md:py-16">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
           <div>
-            <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight">
+            <h1 className="font-display text-2xl md:text-5xl font-semibold tracking-tight">
               {t.menu.heading}
             </h1>
-            <p className="mt-2.5 text-base text-[#D7E2E0] max-w-xl">{t.menu.subcopy}</p>
-            <p className="mt-2 text-xs md:text-sm text-[#F2E2B6]">{t.menu.portionNote}</p>
+            <p className="mt-1.5 md:mt-2.5 text-sm md:text-base text-[#D7E2E0] max-w-xl">
+              {t.menu.subcopy}
+            </p>
+            <p className="mt-1.5 md:mt-2 text-xs md:text-sm text-[#F2E2B6]">{t.menu.portionNote}</p>
           </div>
           <button
             type="button"
             onClick={() => exportMenuPdf(settings, categories, menuItems)}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-[#F2E2B6]/45 text-[#FAF7F0] text-sm font-semibold hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start md:self-auto"
+            className="inline-flex items-center justify-center gap-2 px-4 md:px-5 py-2 md:py-2.5 rounded-xl md:rounded-lg border border-[#F2E2B6]/45 text-[#FAF7F0] text-xs md:text-sm font-semibold hover:bg-white/10 transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start md:self-auto"
           >
             <Download className="w-4 h-4" />
             <span>{t.menu.downloadPdf}</span>
@@ -108,8 +110,8 @@ export const MenuPage: React.FC = () => {
       </section>
 
       {/* Sticky category tab bar */}
-      <div className="sticky top-14 md:top-16 z-30 bg-[#FCFBF8]/95 backdrop-blur-sm border-b border-[#DED8CA]">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 overflow-x-auto no-scrollbar">
+      <div className="sticky top-[calc(52px+env(safe-area-inset-top,0px))] md:top-16 z-30 bg-surface/95 backdrop-blur-md border-b border-line shadow-xs">
+        <div className="max-w-6xl mx-auto px-3 md:px-6 overflow-x-auto no-scrollbar">
           <div role="tablist" aria-label="Menu categories" className="flex items-center gap-1 py-2">
             <button
               type="button"
@@ -118,8 +120,8 @@ export const MenuPage: React.FC = () => {
               onClick={() => handleCategoryClick('all')}
               className={`px-3.5 py-2 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 activeCategory === 'all'
-                  ? 'bg-[#1B3738] text-[#FAF7F0]'
-                  : 'text-[#374646] hover:bg-[#E9F0EF]'
+                  ? 'bg-chip-active text-[#FAF7F0] dark:ring-1 dark:ring-white/15'
+                  : 'text-ink-nav hover:bg-surface-tint'
               }`}
             >
               {t.menu.allProteins}
@@ -133,8 +135,8 @@ export const MenuPage: React.FC = () => {
                 onClick={() => handleCategoryClick(cat.id)}
                 className={`px-3.5 py-2 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   activeCategory === cat.id
-                    ? 'bg-[#6E1F2A] text-[#FAF7F0]'
-                    : 'text-[#374646] hover:bg-[#E9F0EF]'
+                    ? 'bg-wine-btn text-[#FAF7F0]'
+                    : 'text-ink-nav hover:bg-surface-tint'
                 }`}
               >
                 {lang === 'ur' && cat.nameUr ? cat.nameUr : cat.name}
@@ -145,32 +147,49 @@ export const MenuPage: React.FC = () => {
       </div>
 
       {/* Search & Filter toolbar */}
-      <div id="menu-results-top" className="scroll-mt-32 max-w-6xl mx-auto px-4 md:px-6 pt-8 pb-4">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div
+        id="menu-results-top"
+        className="scroll-mt-[7.5rem] md:scroll-mt-32 max-w-6xl mx-auto px-4 md:px-6 pt-5 md:pt-8 pb-3 md:pb-4"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 md:gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-[#4A5656] absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-ink-muted absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={t.menu.searchPlaceholder}
               aria-label={t.menu.searchPlaceholder}
-              className="w-full ps-10 pe-9 py-2.5 rounded-lg bg-[#FCFBF8] border border-[#DED8CA] text-sm text-[#1D2828] placeholder:text-[#6B7777] focus:outline-none focus:border-[#315D5E]"
+              className="w-full ps-10 pe-9 py-2.5 rounded-xl md:rounded-lg bg-surface border border-line text-sm text-ink placeholder:text-ink-placeholder focus:outline-none focus:border-brand-line"
             />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
                 aria-label="Clear search"
-                className="absolute end-2.5 top-1/2 -translate-y-1/2 text-[#4A5656] hover:text-[#1D2828] cursor-pointer"
+                className="absolute end-2.5 top-1/2 -translate-y-1/2 text-ink-muted hover:text-ink cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center p-1 rounded-lg bg-[#ECE7DC] border border-[#DED8CA] overflow-x-auto no-scrollbar max-w-full">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
+            {/* Compact protein dropdown on phones to avoid stacked horizontal scrollers */}
+            <select
+              value={proteinFilter}
+              onChange={(e) => setProteinFilter(e.target.value as 'all' | ProteinTag)}
+              aria-label={lang === 'ur' ? 'قسم کے لحاظ سے فلٹر کریں' : 'Filter by protein'}
+              className="sm:hidden w-full px-3 py-2.5 rounded-xl bg-surface border border-line text-xs font-medium text-ink focus:outline-none focus:border-brand-line"
+            >
+              {proteinOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+
+            <div className="hidden sm:inline-flex items-center p-1 rounded-lg bg-surface-track border border-line overflow-x-auto no-scrollbar max-w-full">
               {proteinOptions.map((opt) => (
                 <button
                   key={opt.value}
@@ -178,8 +197,8 @@ export const MenuPage: React.FC = () => {
                   onClick={() => setProteinFilter(opt.value)}
                   className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     proteinFilter === opt.value
-                      ? 'bg-[#FCFBF8] text-[#1B3738] shadow-xs'
-                      : 'text-[#4A5656] hover:text-[#1B3738]'
+                      ? 'bg-surface text-ink-strong shadow-xs'
+                      : 'text-ink-muted hover:text-ink-strong'
                   }`}
                 >
                   {opt.label}
@@ -191,7 +210,7 @@ export const MenuPage: React.FC = () => {
               value={priceFilter}
               onChange={(e) => setPriceFilter(e.target.value as PriceFilter)}
               aria-label="Filter by price range"
-              className="px-3.5 py-2.5 rounded-lg bg-[#FCFBF8] border border-[#DED8CA] text-xs font-medium text-[#1D2828] focus:outline-none focus:border-[#315D5E]"
+              className="w-full sm:w-auto px-3 sm:px-3.5 py-2.5 rounded-xl sm:rounded-lg bg-surface border border-line text-xs font-medium text-ink focus:outline-none focus:border-brand-line"
             >
               <option value="all">{t.menu.allPrices}</option>
               <option value="under500">{t.menu.under500}</option>
@@ -203,27 +222,27 @@ export const MenuPage: React.FC = () => {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="text-xs font-semibold text-[#6E1F2A] hover:underline cursor-pointer whitespace-nowrap"
+                className="col-span-2 sm:col-span-1 justify-self-start text-xs font-semibold text-wine-ink hover:underline cursor-pointer whitespace-nowrap py-1 sm:py-0"
               >
                 {t.menu.clearFilters}
               </button>
             )}
           </div>
         </div>
-        <p className="mt-3 text-xs text-[#4A5656] tabular-nums">
+        <p className="mt-2.5 md:mt-3 text-xs text-ink-muted tabular-nums">
           {filteredItems.length} {t.menu.dishesCount}
         </p>
       </div>
 
       {/* Category ledger listings */}
-      <div className="max-w-6xl mx-auto px-4 md:px-6 pb-20 space-y-14">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 pb-12 md:pb-20 space-y-10 md:space-y-14">
         {grouped.length === 0 ? (
-          <div className="py-16 text-center bg-[#FCFBF8] border border-[#DED8CA] rounded-xl px-6">
-            <p className="text-base text-[#4A5656]">{t.menu.noResults}</p>
+          <div className="py-16 text-center bg-surface border border-line rounded-xl px-6">
+            <p className="text-base text-ink-muted">{t.menu.noResults}</p>
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-4 px-5 py-2.5 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] cursor-pointer"
+              className="mt-4 px-5 py-2.5 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover cursor-pointer"
             >
               {t.menu.clearFilters}
             </button>
@@ -237,15 +256,19 @@ export const MenuPage: React.FC = () => {
                 : category.description;
 
             return (
-              <section key={category.id} id={`cat-${category.id}`} className="scroll-mt-32">
-                <div className="pb-3 border-b-2 border-[#315D5E] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <section
+                key={category.id}
+                id={`cat-${category.id}`}
+                className="scroll-mt-[7.5rem] md:scroll-mt-32"
+              >
+                <div className="pb-3 border-b-2 border-brand-line flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                   <div>
-                    <h2 className="font-display text-2xl md:text-3xl font-semibold text-[#6E1F2A]">
+                    <h2 className="font-display text-2xl md:text-3xl font-semibold text-wine-ink">
                       {catTitle}
                     </h2>
-                    {catDesc && <p className="text-sm text-[#4A5656] mt-1">{catDesc}</p>}
+                    {catDesc && <p className="text-sm text-ink-muted mt-1">{catDesc}</p>}
                   </div>
-                  <span className="text-xs text-[#4A5656] tabular-nums shrink-0">
+                  <span className="text-xs text-ink-muted tabular-nums shrink-0">
                     {items.length} {t.menu.dishesCount}
                   </span>
                 </div>
@@ -260,12 +283,12 @@ export const MenuPage: React.FC = () => {
                     return (
                       <article
                         key={item.id}
-                        className={`py-5 border-b border-[#DED8CA] flex items-start gap-4 ${
+                        className={`py-4 md:py-5 border-b border-line flex items-start gap-3 md:gap-4 ${
                           item.available ? '' : 'opacity-60'
                         }`}
                       >
                         {item.imageUrl && (
-                          <div className="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[#234546] mt-0.5">
+                          <div className="w-[76px] h-[76px] md:w-20 md:h-20 rounded-xl md:rounded-lg overflow-hidden shrink-0 bg-band-muted mt-0.5">
                             <SafeImage
                               src={item.imageUrl}
                               alt={item.name}
@@ -278,19 +301,19 @@ export const MenuPage: React.FC = () => {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
-                              <h3 className="font-semibold text-base text-[#1B3738] leading-snug">
+                              <h3 className="font-semibold text-base text-ink-strong leading-snug">
                                 {name}
                               </h3>
                               {(item.badge || !item.available) && (
                                 <p className="text-xs mt-0.5 font-medium">
                                   {!item.available ? (
-                                    <span className="text-[#6E1F2A]">{t.menu.unavailable}</span>
+                                    <span className="text-wine-ink">{t.menu.unavailable}</span>
                                   ) : (
                                     <span
                                       className={
                                         item.badge === 'Spicy'
-                                          ? 'text-[#6E1F2A]'
-                                          : 'text-[#7A5B14]'
+                                          ? 'text-wine-ink'
+                                          : 'text-gold-ink'
                                       }
                                     >
                                       {item.badge}
@@ -307,7 +330,7 @@ export const MenuPage: React.FC = () => {
                                 rel="noopener noreferrer"
                                 aria-label={`${t.menu.whatsappItem}: ${item.name}`}
                                 title={t.menu.whatsappItem}
-                                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#315D5E] hover:bg-[#E9F0EF] transition-colors shrink-0"
+                                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-brand-ink hover:bg-surface-tint transition-colors shrink-0"
                               >
                                 <WhatsAppIcon className="w-4 h-4" />
                               </a>
@@ -315,7 +338,7 @@ export const MenuPage: React.FC = () => {
                           </div>
 
                           {desc && (
-                            <p className="text-sm text-[#4A5656] mt-1 leading-relaxed">{desc}</p>
+                            <p className="text-sm text-ink-muted mt-1 leading-relaxed">{desc}</p>
                           )}
 
                           {/* Price & quick add controls */}
@@ -324,9 +347,9 @@ export const MenuPage: React.FC = () => {
                               type="button"
                               disabled={!item.available}
                               onClick={() => addToCart(item, 'Single')}
-                              className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FCFBF8] border border-[#315D5E]/35 text-xs font-semibold text-[#1B3738] hover:bg-[#315D5E] hover:text-white hover:border-[#315D5E] disabled:pointer-events-none transition-colors cursor-pointer min-h-[36px]"
+                              className="group inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl md:rounded-lg bg-surface border border-brand-line/35 text-xs font-semibold text-ink-strong hover:bg-brand-btn hover:text-white hover:border-brand-line active:scale-[0.98] disabled:pointer-events-none transition-all cursor-pointer min-h-[40px] md:min-h-[36px]"
                             >
-                              <span className="text-[#4A5656] group-hover:text-white font-normal">
+                              <span className="text-ink-muted group-hover:text-white font-normal">
                                 {t.menu.single}
                               </span>
                               <span className="font-latin tabular-nums">
@@ -340,7 +363,7 @@ export const MenuPage: React.FC = () => {
                                 type="button"
                                 disabled={!item.available}
                                 onClick={() => addToCart(item, 'Family')}
-                                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FCFBF8] border border-[#6E1F2A]/35 text-xs font-semibold text-[#6E1F2A] hover:bg-[#6E1F2A] hover:text-white hover:border-[#6E1F2A] disabled:pointer-events-none transition-colors cursor-pointer min-h-[36px]"
+                                className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-xl md:rounded-lg bg-surface border border-wine-line/35 text-xs font-semibold text-wine-ink hover:bg-wine-btn hover:text-white hover:border-wine-line active:scale-[0.98] disabled:pointer-events-none transition-all cursor-pointer min-h-[40px] md:min-h-[36px]"
                               >
                                 <span className="font-normal">{t.menu.family}</span>
                                 <span className="font-latin tabular-nums">
@@ -361,8 +384,8 @@ export const MenuPage: React.FC = () => {
         )}
 
         {/* Allergen & preparation notice */}
-        <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 text-sm text-[#4A5656]">
-          <h3 className="font-semibold text-[#1B3738] mb-1">{t.menu.allergenTitle}</h3>
+        <div className="bg-surface border border-line rounded-xl p-6 text-sm text-ink-muted">
+          <h3 className="font-semibold text-ink-strong mb-1">{t.menu.allergenTitle}</h3>
           <p className="leading-relaxed">{t.menu.allergenBody}</p>
         </div>
       </div>

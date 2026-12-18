@@ -112,24 +112,26 @@ export const ReservationsPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F6F3EC] min-h-screen">
-      <section className="bg-[#1B3738] text-[#FAF7F0] py-12 md:py-16">
+    <div className="bg-canvas min-h-screen">
+      <section className="bg-band-deep text-[#FAF7F0] border-b border-transparent dark:border-line py-7 md:py-16">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
-          <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight">
+          <h1 className="font-display text-2xl md:text-5xl font-semibold tracking-tight">
             {t.reservations.heading}
           </h1>
-          <p className="mt-2.5 text-base text-[#D7E2E0] max-w-2xl">{t.reservations.subcopy}</p>
+          <p className="mt-1.5 md:mt-2.5 text-sm md:text-base text-[#D7E2E0] max-w-2xl">
+            {t.reservations.subcopy}
+          </p>
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div className="lg:col-span-7 bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 md:p-8">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="lg:col-span-7 bg-surface border border-line rounded-2xl md:rounded-xl p-4 sm:p-6 md:p-8">
           {submitted ? (
             <div className="py-4 space-y-4">
-              <h2 className="font-display text-2xl font-semibold text-[#1B3738]">
+              <h2 className="font-display text-2xl font-semibold text-ink-strong">
                 {t.reservations.successTitle}
               </h2>
-              <p className="text-base text-[#4A5656] leading-relaxed">
+              <p className="text-base text-ink-muted leading-relaxed">
                 {t.reservations.successBody}
               </p>
               <div className="flex flex-wrap gap-3 pt-2">
@@ -137,14 +139,14 @@ export const ReservationsPage: React.FC = () => {
                   href={submitted.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C24112] text-white text-sm font-semibold hover:bg-[#A4350C]"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-flame text-white text-sm font-semibold hover:bg-flame-hover"
                 >
                   <WhatsAppIcon className="w-4 h-4" />
                   <span>{t.reservations.confirmWhatsapp}</span>
                 </a>
                 <a
                   href={submitted.mailtoUrl}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-[#DED8CA] text-sm font-semibold text-[#1B3738] hover:bg-[#E9F0EF]"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-line text-sm font-semibold text-ink-strong hover:bg-surface-tint"
                 >
                   <Mail className="w-4 h-4" />
                   <span>{t.reservations.sendEmail}</span>
@@ -156,7 +158,7 @@ export const ReservationsPage: React.FC = () => {
                   setSubmitted(null);
                   setNotes('');
                 }}
-                className="text-sm font-semibold text-[#315D5E] hover:underline cursor-pointer pt-2"
+                className="text-sm font-semibold text-brand-ink hover:underline cursor-pointer pt-2"
               >
                 {t.reservations.another}
               </button>
@@ -187,7 +189,7 @@ export const ReservationsPage: React.FC = () => {
                     maxLength={FIELD_LIMITS.customerName}
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm focus:outline-none focus:border-[#315D5E]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm focus:outline-none focus:border-brand-line"
                   />
                 </div>
                 <div>
@@ -202,7 +204,7 @@ export const ReservationsPage: React.FC = () => {
                     placeholder="03XX-XXXXXXX"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm font-latin focus:outline-none focus:border-[#315D5E]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm font-latin focus:outline-none focus:border-brand-line"
                   />
                 </div>
               </div>
@@ -217,12 +219,12 @@ export const ReservationsPage: React.FC = () => {
                   maxLength={FIELD_LIMITS.email}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm font-latin focus:outline-none focus:border-[#315D5E]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm font-latin focus:outline-none focus:border-brand-line"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+                <div className="col-span-2 sm:col-span-1">
                   <label htmlFor="bk-date" className="block text-sm font-medium mb-1.5">
                     {t.reservations.date} *
                   </label>
@@ -233,7 +235,7 @@ export const ReservationsPage: React.FC = () => {
                     min={todayIso()}
                     value={date}
                     onChange={(e) => setDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm font-latin focus:outline-none focus:border-[#315D5E]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm font-latin focus:outline-none focus:border-brand-line"
                   />
                 </div>
                 <div>
@@ -246,7 +248,7 @@ export const ReservationsPage: React.FC = () => {
                     required
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm font-latin focus:outline-none focus:border-[#315D5E]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm font-latin focus:outline-none focus:border-brand-line"
                   />
                 </div>
                 <div>
@@ -261,7 +263,7 @@ export const ReservationsPage: React.FC = () => {
                     required
                     value={guests}
                     onChange={(e) => setGuests(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm font-latin tabular-nums focus:outline-none focus:border-[#315D5E]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm font-latin tabular-nums focus:outline-none focus:border-brand-line"
                   />
                 </div>
               </div>
@@ -274,7 +276,7 @@ export const ReservationsPage: React.FC = () => {
                   id="bk-occasion"
                   value={occasion}
                   onChange={(e) => setOccasion(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm focus:outline-none focus:border-[#315D5E]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm focus:outline-none focus:border-brand-line"
                 >
                   {OCCASIONS.map((o) => (
                     <option key={o} value={o}>
@@ -294,12 +296,12 @@ export const ReservationsPage: React.FC = () => {
                   maxLength={FIELD_LIMITS.notes}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm focus:outline-none focus:border-[#315D5E]"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm focus:outline-none focus:border-brand-line"
                 />
               </div>
 
               {errorMsg && (
-                <p role="alert" className="text-sm font-medium text-[#6E1F2A]">
+                <p role="alert" className="text-sm font-medium text-wine-ink">
                   {errorMsg}
                 </p>
               )}
@@ -307,24 +309,24 @@ export const ReservationsPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full sm:w-auto px-6 py-3 rounded-lg bg-[#C24112] text-white text-sm font-semibold hover:bg-[#A4350C] disabled:opacity-50 transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-6 py-3 min-h-[46px] rounded-xl sm:rounded-lg bg-flame text-white text-sm font-semibold hover:bg-flame-hover disabled:opacity-50 transition-colors cursor-pointer"
               >
                 {submitting ? t.reservations.submitting : t.reservations.submit}
               </button>
-              <p className="text-xs text-[#4A5656]">{t.reservations.manualNote}</p>
+              <p className="text-xs text-ink-muted">{t.reservations.manualNote}</p>
             </form>
           )}
         </div>
 
         <div className="lg:col-span-5 space-y-6">
-          <div className="overflow-hidden rounded-xl border border-[#DED8CA]">
+          <div className="overflow-hidden rounded-xl border border-line">
             <SafeImage
               src={ASSETS.interior}
               alt="Maza Wok dining seating for families and groups"
               className="w-full aspect-[4/3] object-cover"
             />
           </div>
-          <div className="bg-[#315D5E] text-[#FAF7F0] rounded-xl p-6 space-y-2 text-sm">
+          <div className="bg-band-brand text-[#FAF7F0] border border-transparent dark:border-line rounded-xl p-6 space-y-2 text-sm">
             <p className="font-display text-lg font-semibold text-[#F2E2B6]">
               RTA Plaza, G-15 Markaz
             </p>

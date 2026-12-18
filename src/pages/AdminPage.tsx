@@ -910,8 +910,8 @@ export const AdminPage: React.FC = () => {
   // Auth loading
   if (!authReady || roleLoading) {
     return (
-      <div dir="ltr" className="font-latin bg-[#F6F3EC] min-h-[70vh] flex items-center justify-center px-6">
-        <p className="text-sm text-[#4A5656]">Checking account access...</p>
+      <div dir="ltr" className="font-latin bg-canvas min-h-[70vh] flex items-center justify-center px-6">
+        <p className="text-sm text-ink-muted">Checking account access...</p>
       </div>
     );
   }
@@ -919,35 +919,35 @@ export const AdminPage: React.FC = () => {
   // Signed-out gate
   if (!user) {
     return (
-      <div dir="ltr" className="font-latin bg-[#F6F3EC] min-h-[75vh] flex items-center justify-center px-6 py-16">
-        <div className="max-w-md w-full bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-8 text-center">
+      <div dir="ltr" className="font-latin bg-canvas min-h-[75vh] flex items-center justify-center px-6 py-16">
+        <div className="max-w-md w-full bg-surface border border-line rounded-xl p-8 text-center">
           <img
             src={ASSETS.logo}
             alt="Maza Wok"
             className="w-20 h-20 rounded-full mx-auto mb-5"
           />
-          <h1 className="font-display text-2xl md:text-3xl font-semibold text-[#1B3738]">
+          <h1 className="font-display text-2xl md:text-3xl font-semibold text-ink-strong">
             Staff &amp; Owner Sign In
           </h1>
-          <p className="mt-2.5 text-sm text-[#4A5656] leading-relaxed">
+          <p className="mt-2.5 text-sm text-ink-muted leading-relaxed">
             Sign in with an authorised Maza Wok Google account to update menu prices, toggle item
             availability, or review orders and bookings.
           </p>
           {authError && (
-            <p role="alert" className="mt-4 text-xs font-medium text-[#6E1F2A]">
+            <p role="alert" className="mt-4 text-xs font-medium text-wine-ink">
               {authError}
             </p>
           )}
           <button
             type="button"
             onClick={() => void signInWithGoogle()}
-            className="mt-6 w-full px-5 py-3 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] transition-colors cursor-pointer"
+            className="mt-6 w-full px-5 py-3 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover transition-colors cursor-pointer"
           >
             Continue with Google
           </button>
           <Link
             to="/"
-            className="mt-4 inline-block text-xs font-medium text-[#4A5656] hover:text-[#1B3738] underline underline-offset-4"
+            className="mt-4 inline-block text-xs font-medium text-ink-muted hover:text-ink-strong underline underline-offset-4"
           >
             Back to Maza Wok website
           </Link>
@@ -959,13 +959,13 @@ export const AdminPage: React.FC = () => {
   // Signed-in but not authorised
   if (!isAuthorized) {
     return (
-      <div dir="ltr" className="font-latin bg-[#F6F3EC] min-h-[75vh] flex items-center justify-center px-6 py-16">
-        <div className="max-w-md w-full bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-8 text-center">
-          <Shield className="w-10 h-10 text-[#6E1F2A] mx-auto mb-4" />
-          <h1 className="font-display text-2xl font-semibold text-[#1B3738]">Access Not Granted</h1>
-          <p className="mt-2 text-sm text-[#4A5656] leading-relaxed">
+      <div dir="ltr" className="font-latin bg-canvas min-h-[75vh] flex items-center justify-center px-6 py-16">
+        <div className="max-w-md w-full bg-surface border border-line rounded-xl p-8 text-center">
+          <Shield className="w-10 h-10 text-wine-ink mx-auto mb-4" />
+          <h1 className="font-display text-2xl font-semibold text-ink-strong">Access Not Granted</h1>
+          <p className="mt-2 text-sm text-ink-muted leading-relaxed">
             You are signed in as{' '}
-            <span className="font-semibold text-[#1D2828] break-all">{user.email}</span>. Ask a
+            <span className="font-semibold text-ink break-all">{user.email}</span>. Ask a
             Maza Wok owner to add this email under Staff &amp; Backup, or sign in with an owner
             account.
           </p>
@@ -973,13 +973,13 @@ export const AdminPage: React.FC = () => {
             <button
               type="button"
               onClick={() => void signOutUser()}
-              className="px-5 py-2.5 rounded-lg bg-[#1B3738] text-white text-sm font-semibold hover:bg-[#264B4C] cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover cursor-pointer"
             >
               Sign Out
             </button>
             <Link
               to="/"
-              className="px-5 py-2.5 rounded-lg border border-[#DED8CA] text-sm font-medium text-[#1B3738] hover:bg-[#F6F3EC]"
+              className="px-5 py-2.5 rounded-lg border border-line text-sm font-medium text-ink-strong hover:bg-canvas"
             >
               Return Home
             </Link>
@@ -999,9 +999,9 @@ export const AdminPage: React.FC = () => {
   const tabs = allTabs.filter((item) => !item.ownerOnly || isOwner);
 
   return (
-    <div dir="ltr" className="font-latin bg-[#F6F3EC] min-h-screen pb-16">
+    <div dir="ltr" className="font-latin bg-canvas min-h-screen pb-16">
       {/* Top Admin Header */}
-      <section className="bg-[#1B3738] text-[#FAF7F0] py-8">
+      <section className="bg-band-deep text-[#FAF7F0] border-b border-transparent dark:border-line py-8">
         <div className="max-w-6xl mx-auto px-4 md:px-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <p className="text-xs text-[#F2E2B6] font-medium">
@@ -1018,7 +1018,7 @@ export const AdminPage: React.FC = () => {
                 type="button"
                 disabled={publishingDefaults}
                 onClick={() => void handlePublishDefaults()}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C24112] text-white text-sm font-semibold hover:bg-[#A4350C] disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-flame text-white text-sm font-semibold hover:bg-flame-hover disabled:opacity-50 cursor-pointer"
               >
                 <CloudUpload className="w-4 h-4" />
                 <span>
@@ -1039,7 +1039,7 @@ export const AdminPage: React.FC = () => {
       </section>
 
       {/* Tab bar */}
-      <div className="bg-[#FCFBF8] border-b border-[#DED8CA]">
+      <div className="bg-surface border-b border-line">
         <div className="max-w-6xl mx-auto px-4 md:px-6 overflow-x-auto no-scrollbar">
           <div role="tablist" aria-label="Admin sections" className="flex items-center gap-1 py-2">
             {tabs.map((item) => (
@@ -1051,8 +1051,8 @@ export const AdminPage: React.FC = () => {
                 onClick={() => setTab(item.id)}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   tab === item.id
-                    ? 'bg-[#315D5E] text-white'
-                    : 'text-[#374646] hover:bg-[#E9F0EF]'
+                    ? 'bg-brand-btn text-white'
+                    : 'text-ink-nav hover:bg-surface-tint'
                 }`}
               >
                 {item.icon}
@@ -1070,8 +1070,8 @@ export const AdminPage: React.FC = () => {
             role="status"
             className={`px-4 py-3 rounded-lg border text-sm flex items-center justify-between gap-3 ${
               notice.kind === 'success'
-                ? 'bg-[#E9F0EF] border-[#315D5E]/35 text-[#1B3738]'
-                : 'bg-[#FBEFEF] border-[#6E1F2A]/35 text-[#6E1F2A]'
+                ? 'bg-surface-tint border-brand-line/35 text-ink-strong'
+                : 'bg-danger-bg border-wine-line/35 text-wine-ink'
             }`}
           >
             <span>{notice.text}</span>
@@ -1102,10 +1102,10 @@ export const AdminPage: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#1B3738]">
+                <h2 className="font-display text-xl font-semibold text-ink-strong">
                   Recent Orders ({orders.length})
                 </h2>
-                <p className="text-xs text-[#4A5656]">
+                <p className="text-xs text-ink-muted">
                   Showing the latest 50 orders logged from the Order Online page.
                 </p>
               </div>
@@ -1113,7 +1113,7 @@ export const AdminPage: React.FC = () => {
                 type="button"
                 disabled={ordersLoading}
                 onClick={() => void loadOrders()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DED8CA] bg-[#FCFBF8] text-sm font-medium text-[#1B3738] hover:bg-[#E9F0EF] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-line bg-surface text-sm font-medium text-ink-strong hover:bg-surface-tint cursor-pointer"
               >
                 <RefreshCw className={`w-4 h-4 ${ordersLoading ? 'animate-spin' : ''}`} />
                 <span>Refresh</span>
@@ -1121,9 +1121,9 @@ export const AdminPage: React.FC = () => {
             </div>
 
             {ordersLoading && !ordersLoaded ? (
-              <p className="text-sm text-[#4A5656] py-8">Loading orders...</p>
+              <p className="text-sm text-ink-muted py-8">Loading orders...</p>
             ) : orders.length === 0 ? (
-              <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-10 text-center text-sm text-[#4A5656]">
+              <div className="bg-surface border border-line rounded-xl p-10 text-center text-sm text-ink-muted">
                 No orders logged yet.
               </div>
             ) : (
@@ -1139,17 +1139,17 @@ export const AdminPage: React.FC = () => {
                   return (
                     <article
                       key={order.id}
-                      className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-5 space-y-4"
+                      className="bg-surface border border-line rounded-xl p-5 space-y-4"
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-[#EAE4D7]">
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-line-soft">
                         <div>
-                          <p className="font-semibold text-[#1B3738] tabular-nums">
+                          <p className="font-semibold text-ink-strong tabular-nums">
                             {order.orderRef} · {formatPkr(order.totalPkr)}{' '}
-                            <span className="text-xs font-normal text-[#4A5656] capitalize">
+                            <span className="text-xs font-normal text-ink-muted capitalize">
                               ({order.orderType})
                             </span>
                           </p>
-                          <p className="text-xs text-[#4A5656] mt-0.5">
+                          <p className="text-xs text-ink-muted mt-0.5">
                             {formatDateTime(order.createdAtMs)} · {order.customerName} ·{' '}
                             <a
                               href={formatPhoneTel(order.customerPhone)}
@@ -1159,14 +1159,14 @@ export const AdminPage: React.FC = () => {
                             </a>
                           </p>
                           {order.orderType === 'delivery' && (
-                            <p className="text-xs text-[#1D2828] mt-1">
+                            <p className="text-xs text-ink mt-1">
                               {[order.deliveryZone, order.address, order.landmark]
                                 .filter(Boolean)
                                 .join(' — ')}
                             </p>
                           )}
                           {order.notes && (
-                            <p className="text-xs text-[#6E1F2A] mt-1">Notes: {order.notes}</p>
+                            <p className="text-xs text-wine-ink mt-1">Notes: {order.notes}</p>
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1177,7 +1177,7 @@ export const AdminPage: React.FC = () => {
                             onChange={(e) =>
                               void handleOrderStatus(order, e.target.value as OrderStatus)
                             }
-                            className="px-3 py-1.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-xs font-semibold text-[#1B3738] disabled:opacity-60"
+                            className="px-3 py-1.5 rounded-lg bg-canvas border border-line text-xs font-semibold text-ink-strong disabled:opacity-60"
                           >
                             {ORDER_STATUSES.map((s) => (
                               <option key={s.value} value={s.value}>
@@ -1189,7 +1189,7 @@ export const AdminPage: React.FC = () => {
                             href={waReply}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#315D5E]/35 text-xs font-semibold text-[#315D5E] hover:bg-[#E9F0EF]"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-brand-line/35 text-xs font-semibold text-brand-ink hover:bg-surface-tint"
                           >
                             <WhatsAppIcon className="w-3.5 h-3.5" />
                             <span>Reply</span>
@@ -1200,14 +1200,14 @@ export const AdminPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => void handleDeleteOrder(order.id)}
-                                  className="px-2 py-1 rounded bg-[#6E1F2A] text-white text-xs font-semibold cursor-pointer"
+                                  className="px-2 py-1 rounded bg-wine-btn text-white text-xs font-semibold cursor-pointer"
                                 >
                                   Delete
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteOrderId(null)}
-                                  className="text-xs text-[#4A5656] px-1 cursor-pointer"
+                                  className="text-xs text-ink-muted px-1 cursor-pointer"
                                 >
                                   Cancel
                                 </button>
@@ -1217,26 +1217,26 @@ export const AdminPage: React.FC = () => {
                                 type="button"
                                 onClick={() => setConfirmDeleteOrderId(order.id)}
                                 aria-label={`Delete order ${order.orderRef}`}
-                                className="p-1.5 rounded text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer"
+                                className="p-1.5 rounded text-wine-ink hover:bg-wine-btn/15 cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
                             ))}
                         </div>
                       </div>
-                      <ul className="text-xs text-[#1D2828] space-y-1">
+                      <ul className="text-xs text-ink space-y-1">
                         {order.items.map((line, i) => (
                           <li key={`${line.itemId}-${i}`} className="flex justify-between gap-4">
                             <span>
                               {line.qty}× {line.name} ({line.size})
                             </span>
-                            <span className="tabular-nums text-[#4A5656]">
+                            <span className="tabular-nums text-ink-muted">
                               {formatPkr(line.qty * line.unitPrice)}
                             </span>
                           </li>
                         ))}
                         {order.deliveryFeePkr > 0 && (
-                          <li className="flex justify-between gap-4 text-[#4A5656] pt-1 border-t border-[#EAE4D7]">
+                          <li className="flex justify-between gap-4 text-ink-muted pt-1 border-t border-line-soft">
                             <span>Delivery charge</span>
                             <span className="tabular-nums">{formatPkr(order.deliveryFeePkr)}</span>
                           </li>
@@ -1253,14 +1253,14 @@ export const AdminPage: React.FC = () => {
         {tab === 'inbox' && (
           <div className="space-y-8">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="font-display text-xl font-semibold text-[#1B3738]">
+              <h2 className="font-display text-xl font-semibold text-ink-strong">
                 Bookings &amp; Contact Enquiries
               </h2>
               <button
                 type="button"
                 disabled={inboxLoading}
                 onClick={() => void loadInbox()}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DED8CA] bg-[#FCFBF8] text-sm font-medium text-[#1B3738] hover:bg-[#E9F0EF] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-line bg-surface text-sm font-medium text-ink-strong hover:bg-surface-tint cursor-pointer"
               >
                 <RefreshCw className={`w-4 h-4 ${inboxLoading ? 'animate-spin' : ''}`} />
                 <span>Refresh</span>
@@ -1269,16 +1269,16 @@ export const AdminPage: React.FC = () => {
 
             {/* Bookings */}
             <section className="space-y-3">
-              <h3 className="text-sm font-semibold text-[#6E1F2A] inline-flex items-center gap-1.5">
+              <h3 className="text-sm font-semibold text-wine-ink inline-flex items-center gap-1.5">
                 <Calendar className="w-4 h-4" />
                 <span>Table &amp; Event Bookings ({bookings.length})</span>
               </h3>
               {bookings.length === 0 ? (
-                <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 text-sm text-[#4A5656]">
+                <div className="bg-surface border border-line rounded-xl p-6 text-sm text-ink-muted">
                   {inboxLoading ? 'Loading bookings...' : 'No booking requests yet.'}
                 </div>
               ) : (
-                <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl divide-y divide-[#EAE4D7]">
+                <div className="bg-surface border border-line rounded-xl divide-y divide-line-soft">
                   {bookings.map((bk) => {
                     const lockedForStaff =
                       !isOwner && (bk.status === 'completed' || bk.status === 'declined');
@@ -1292,18 +1292,18 @@ export const AdminPage: React.FC = () => {
                         className="p-4 flex flex-col md:flex-row md:items-start justify-between gap-3 text-sm"
                       >
                         <div>
-                          <p className="font-semibold text-[#1B3738]">
+                          <p className="font-semibold text-ink-strong">
                             {bk.customerName} · {bk.guests} guests · {bk.occasion}
                           </p>
-                          <p className="text-xs text-[#4A5656] mt-0.5 tabular-nums">
+                          <p className="text-xs text-ink-muted mt-0.5 tabular-nums">
                             {bk.date} at {formatTime12h(bk.time)} · Requested{' '}
                             {formatDateTime(bk.createdAtMs)}
                           </p>
-                          <p className="text-xs text-[#1D2828] mt-1 tabular-nums">
+                          <p className="text-xs text-ink mt-1 tabular-nums">
                             {bk.phone}
                             {bk.email ? ` · ${bk.email}` : ''}
                           </p>
-                          {bk.notes && <p className="text-xs text-[#4A5656] mt-1">{bk.notes}</p>}
+                          {bk.notes && <p className="text-xs text-ink-muted mt-1">{bk.notes}</p>}
                         </div>
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
                           <select
@@ -1313,7 +1313,7 @@ export const AdminPage: React.FC = () => {
                             onChange={(e) =>
                               void handleBookingStatus(bk, e.target.value as BookingStatus)
                             }
-                            className="px-2.5 py-1.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-xs font-semibold disabled:opacity-60"
+                            className="px-2.5 py-1.5 rounded-lg bg-canvas border border-line text-xs font-semibold disabled:opacity-60"
                           >
                             {BOOKING_STATUSES.map((s) => (
                               <option key={s.value} value={s.value}>
@@ -1324,7 +1324,7 @@ export const AdminPage: React.FC = () => {
                           <a
                             href={formatPhoneTel(bk.phone)}
                             aria-label={`Call ${bk.customerName}`}
-                            className="p-1.5 rounded-lg border border-[#DED8CA] text-[#1B3738] hover:bg-[#E9F0EF]"
+                            className="p-1.5 rounded-lg border border-line text-ink-strong hover:bg-surface-tint"
                           >
                             <Phone className="w-3.5 h-3.5" />
                           </a>
@@ -1333,7 +1333,7 @@ export const AdminPage: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`WhatsApp ${bk.customerName}`}
-                            className="p-1.5 rounded-lg border border-[#315D5E]/35 text-[#315D5E] hover:bg-[#E9F0EF]"
+                            className="p-1.5 rounded-lg border border-brand-line/35 text-brand-ink hover:bg-surface-tint"
                           >
                             <WhatsAppIcon className="w-3.5 h-3.5" />
                           </a>
@@ -1343,14 +1343,14 @@ export const AdminPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => void handleDeleteBooking(bk.id)}
-                                  className="px-2 py-1 rounded bg-[#6E1F2A] text-white text-xs font-semibold cursor-pointer"
+                                  className="px-2 py-1 rounded bg-wine-btn text-white text-xs font-semibold cursor-pointer"
                                 >
                                   Delete
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteBookingId(null)}
-                                  className="text-xs text-[#4A5656] cursor-pointer"
+                                  className="text-xs text-ink-muted cursor-pointer"
                                 >
                                   No
                                 </button>
@@ -1360,7 +1360,7 @@ export const AdminPage: React.FC = () => {
                                 type="button"
                                 onClick={() => setConfirmDeleteBookingId(bk.id)}
                                 aria-label="Delete booking"
-                                className="p-1.5 rounded text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer"
+                                className="p-1.5 rounded text-wine-ink hover:bg-wine-btn/15 cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -1375,16 +1375,16 @@ export const AdminPage: React.FC = () => {
 
             {/* Enquiries */}
             <section className="space-y-3">
-              <h3 className="text-sm font-semibold text-[#6E1F2A] inline-flex items-center gap-1.5">
+              <h3 className="text-sm font-semibold text-wine-ink inline-flex items-center gap-1.5">
                 <MessageSquare className="w-4 h-4" />
                 <span>Contact Enquiries ({enquiries.length})</span>
               </h3>
               {enquiries.length === 0 ? (
-                <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 text-sm text-[#4A5656]">
+                <div className="bg-surface border border-line rounded-xl p-6 text-sm text-ink-muted">
                   {inboxLoading ? 'Loading enquiries...' : 'No contact enquiries yet.'}
                 </div>
               ) : (
-                <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl divide-y divide-[#EAE4D7]">
+                <div className="bg-surface border border-line rounded-xl divide-y divide-line-soft">
                   {enquiries.map((enq) => {
                     const lockedForStaff = !isOwner && enq.status === 'archived';
                     const waReply = buildWhatsAppUrl(
@@ -1397,13 +1397,13 @@ export const AdminPage: React.FC = () => {
                         className="p-4 flex flex-col md:flex-row md:items-start justify-between gap-3 text-sm"
                       >
                         <div>
-                          <p className="font-semibold text-[#1B3738]">
+                          <p className="font-semibold text-ink-strong">
                             {enq.name}{' '}
-                            <span className="text-xs font-normal text-[#4A5656] tabular-nums">
+                            <span className="text-xs font-normal text-ink-muted tabular-nums">
                               · {enq.phone} · {formatDateTime(enq.createdAtMs)}
                             </span>
                           </p>
-                          <p className="text-sm text-[#1D2828] mt-1 whitespace-pre-wrap">
+                          <p className="text-sm text-ink mt-1 whitespace-pre-wrap">
                             {enq.message}
                           </p>
                         </div>
@@ -1415,7 +1415,7 @@ export const AdminPage: React.FC = () => {
                             onChange={(e) =>
                               void handleEnquiryStatus(enq, e.target.value as EnquiryStatus)
                             }
-                            className="px-2.5 py-1.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-xs font-semibold disabled:opacity-60"
+                            className="px-2.5 py-1.5 rounded-lg bg-canvas border border-line text-xs font-semibold disabled:opacity-60"
                           >
                             {ENQUIRY_STATUSES.map((s) => (
                               <option key={s.value} value={s.value}>
@@ -1428,7 +1428,7 @@ export const AdminPage: React.FC = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`WhatsApp ${enq.name}`}
-                            className="p-1.5 rounded-lg border border-[#315D5E]/35 text-[#315D5E] hover:bg-[#E9F0EF]"
+                            className="p-1.5 rounded-lg border border-brand-line/35 text-brand-ink hover:bg-surface-tint"
                           >
                             <WhatsAppIcon className="w-3.5 h-3.5" />
                           </a>
@@ -1438,14 +1438,14 @@ export const AdminPage: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => void handleDeleteEnquiry(enq.id)}
-                                  className="px-2 py-1 rounded bg-[#6E1F2A] text-white text-xs font-semibold cursor-pointer"
+                                  className="px-2 py-1 rounded bg-wine-btn text-white text-xs font-semibold cursor-pointer"
                                 >
                                   Delete
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteEnquiryId(null)}
-                                  className="text-xs text-[#4A5656] cursor-pointer"
+                                  className="text-xs text-ink-muted cursor-pointer"
                                 >
                                   No
                                 </button>
@@ -1455,7 +1455,7 @@ export const AdminPage: React.FC = () => {
                                 type="button"
                                 onClick={() => setConfirmDeleteEnquiryId(enq.id)}
                                 aria-label="Delete enquiry"
-                                className="p-1.5 rounded text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer"
+                                className="p-1.5 rounded text-wine-ink hover:bg-wine-btn/15 cursor-pointer"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -1484,12 +1484,12 @@ export const AdminPage: React.FC = () => {
         {tab === 'staff' && isOwner && (
           <div className="space-y-8">
             {/* Staff Access */}
-            <section className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 space-y-5">
+            <section className="bg-surface border border-line rounded-xl p-6 space-y-5">
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#1B3738]">
+                <h2 className="font-display text-xl font-semibold text-ink-strong">
                   Team Access (Owner &amp; Staff)
                 </h2>
-                <p className="text-xs text-[#4A5656] mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   <strong>Staff</strong> can mark dishes sold out/in stock and update open orders,
                   bookings, and enquiries. <strong>Owners</strong> can edit prices, settings, staff,
                   and backups. Primary owner accounts ({BOOTSTRAP_OWNER_EMAILS.join(', ')}) always
@@ -1504,7 +1504,7 @@ export const AdminPage: React.FC = () => {
                   placeholder="Google email address *"
                   value={newStaffEmail}
                   onChange={(e) => setNewStaffEmail(e.target.value)}
-                  className="md:col-span-5 px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="md:col-span-5 px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 />
                 <input
                   type="text"
@@ -1513,13 +1513,13 @@ export const AdminPage: React.FC = () => {
                   placeholder="Name *"
                   value={newStaffName}
                   onChange={(e) => setNewStaffName(e.target.value)}
-                  className="md:col-span-3 px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="md:col-span-3 px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 />
                 <select
                   value={newStaffRole}
                   onChange={(e) => setNewStaffRole(e.target.value as StaffRole)}
                   aria-label="Role"
-                  className="md:col-span-2 px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="md:col-span-2 px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 >
                   <option value="staff">Staff</option>
                   <option value="owner">Owner</option>
@@ -1527,26 +1527,26 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={savingStaff}
-                  className="md:col-span-2 px-4 py-2 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] disabled:opacity-50 cursor-pointer"
+                  className="md:col-span-2 px-4 py-2 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-50 cursor-pointer"
                 >
                   {savingStaff ? 'Adding...' : 'Add User'}
                 </button>
               </form>
 
               {staffLoading && !staffLoaded ? (
-                <p className="text-sm text-[#4A5656]">Loading staff list...</p>
+                <p className="text-sm text-ink-muted">Loading staff list...</p>
               ) : staffList.length === 0 ? (
-                <p className="text-sm text-[#4A5656]">No additional staff members added yet.</p>
+                <p className="text-sm text-ink-muted">No additional staff members added yet.</p>
               ) : (
-                <div className="divide-y divide-[#EAE4D7] border-t border-[#EAE4D7]">
+                <div className="divide-y divide-line-soft border-t border-line-soft">
                   {staffList.map((member) => (
                     <div
                       key={member.email}
                       className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#1B3738]">{member.name}</p>
-                        <p className="text-xs text-[#4A5656] break-all">{member.email}</p>
+                        <p className="font-semibold text-ink-strong">{member.name}</p>
+                        <p className="text-xs text-ink-muted break-all">{member.email}</p>
                       </div>
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <select
@@ -1555,7 +1555,7 @@ export const AdminPage: React.FC = () => {
                           onChange={(e) =>
                             void handleChangeStaffRole(member, e.target.value as StaffRole)
                           }
-                          className="px-2.5 py-1 rounded-md bg-[#F6F3EC] border border-[#DED8CA] text-xs font-semibold"
+                          className="px-2.5 py-1 rounded-md bg-canvas border border-line text-xs font-semibold"
                         >
                           <option value="staff">Staff</option>
                           <option value="owner">Owner</option>
@@ -1565,8 +1565,8 @@ export const AdminPage: React.FC = () => {
                           onClick={() => void handleToggleStaffActive(member)}
                           className={`px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer ${
                             member.active
-                              ? 'bg-[#E9F0EF] border-[#315D5E]/35 text-[#1B3738]'
-                              : 'bg-[#F6F3EC] border-[#6E1F2A]/30 text-[#6E1F2A]'
+                              ? 'bg-surface-tint border-brand-line/35 text-ink-strong'
+                              : 'bg-canvas border-wine-line/30 text-wine-ink'
                           }`}
                         >
                           {member.active ? 'Active' : 'Suspended'}
@@ -1576,14 +1576,14 @@ export const AdminPage: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => void handleDeleteStaff(member.email)}
-                              className="px-2.5 py-1 rounded-md bg-[#6E1F2A] text-white text-xs font-semibold cursor-pointer"
+                              className="px-2.5 py-1 rounded-md bg-wine-btn text-white text-xs font-semibold cursor-pointer"
                             >
                               Remove
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteStaffEmail(null)}
-                              className="text-xs text-[#4A5656] cursor-pointer"
+                              className="text-xs text-ink-muted cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1593,7 +1593,7 @@ export const AdminPage: React.FC = () => {
                             type="button"
                             onClick={() => setConfirmDeleteStaffEmail(member.email)}
                             aria-label={`Remove ${member.email}`}
-                            className="p-1.5 rounded text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer"
+                            className="p-1.5 rounded text-wine-ink hover:bg-wine-btn/15 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -1606,12 +1606,12 @@ export const AdminPage: React.FC = () => {
             </section>
 
             {/* Backup & Restore */}
-            <section className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 space-y-5">
+            <section className="bg-surface border border-line rounded-xl p-6 space-y-5">
               <div>
-                <h2 className="font-display text-xl font-semibold text-[#1B3738]">
+                <h2 className="font-display text-xl font-semibold text-ink-strong">
                   Backup &amp; Restore
                 </h2>
-                <p className="text-xs text-[#4A5656] mt-1">
+                <p className="text-xs text-ink-muted mt-1">
                   Export your menu categories, dishes, PKR prices, café settings, gallery, and
                   curated reviews as a single JSON file, or restore a saved backup.
                 </p>
@@ -1620,7 +1620,7 @@ export const AdminPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleExportBackup}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Export JSON Backup</span>
@@ -1629,7 +1629,7 @@ export const AdminPage: React.FC = () => {
                   type="button"
                   disabled={restoring}
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#315D5E]/40 text-sm font-semibold text-[#1B3738] hover:bg-[#E9F0EF] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-brand-line/40 text-sm font-semibold text-ink-strong hover:bg-surface-tint disabled:opacity-50 cursor-pointer"
                 >
                   <Upload className="w-4 h-4" />
                   <span>{restoring ? 'Restoring...' : 'Restore JSON Backup'}</span>
@@ -1643,8 +1643,8 @@ export const AdminPage: React.FC = () => {
                 />
               </div>
 
-              <div className="pt-4 border-t border-[#EAE4D7]">
-                <p className="text-xs text-[#4A5656] mb-3">
+              <div className="pt-4 border-t border-line-soft">
+                <p className="text-xs text-ink-muted mb-3">
                   Need to restore the original 50-dish menu, default PKR prices, and café details
                   from the specification document?
                 </p>
@@ -1654,14 +1654,14 @@ export const AdminPage: React.FC = () => {
                       type="button"
                       disabled={publishingDefaults}
                       onClick={() => void handlePublishDefaults()}
-                      className="px-4 py-2 rounded-lg bg-[#6E1F2A] text-white text-sm font-semibold hover:bg-[#571821] disabled:opacity-50 cursor-pointer"
+                      className="px-4 py-2 rounded-lg bg-wine-btn text-white text-sm font-semibold hover:bg-wine-hover disabled:opacity-50 cursor-pointer"
                     >
                       {publishingDefaults ? 'Loading...' : 'Yes, overwrite with 50-dish defaults'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmResetDefaults(false)}
-                      className="px-3 py-2 text-sm text-[#4A5656] cursor-pointer"
+                      className="px-3 py-2 text-sm text-ink-muted cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1670,7 +1670,7 @@ export const AdminPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setConfirmResetDefaults(true)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#6E1F2A]/35 text-sm font-semibold text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-wine-line/35 text-sm font-semibold text-wine-ink hover:bg-wine-btn/15 cursor-pointer"
                   >
                     <CloudUpload className="w-4 h-4" />
                     <span>Load Default 50-Dish Menu</span>

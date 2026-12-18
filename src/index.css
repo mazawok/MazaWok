@@ -1,39 +1,148 @@
 @import "tailwindcss";
 
-@theme {
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Classic Maza Wok theme (deep teal, warm cream, ivory, maroon, soft gold, flame) */
+:root {
+  color-scheme: light;
+
+  --mw-canvas: #F6F3EC;
+  --mw-surface: #FCFBF8;
+  --mw-surface-track: #ECE7DC;
+  --mw-surface-tint: #E9F0EF;
+
+  --mw-line: #DED8CA;
+  --mw-line-soft: #EAE4D7;
+
+  --mw-ink-strong: #1B3738;
+  --mw-ink: #1D2828;
+  --mw-ink-muted: #4A5656;
+  --mw-ink-nav: #374646;
+  --mw-ink-placeholder: #6B7777;
+
+  --mw-band-deep: #1B3738;
+  --mw-band-brand: #315D5E;
+  --mw-band-muted: #234546;
+  --mw-chip-active: #1B3738;
+
+  --mw-brand-btn: #315D5E;
+  --mw-brand-hover: #264B4C;
+  --mw-brand-ink: #315D5E;
+  --mw-brand-line: #315D5E;
+
+  --mw-wine-btn: #6E1F2A;
+  --mw-wine-hover: #571821;
+  --mw-wine-ink: #6E1F2A;
+  --mw-wine-line: #6E1F2A;
+  --mw-danger-bg: #FBEFEF;
+
+  --mw-gold-ink: #7A5B14;
+  --mw-flame: #C24112;
+  --mw-flame-hover: #A4350C;
+}
+
+/* Black (true dark) theme — matte obsidian surfaces, crisp hairlines, AA+ legible ink */
+:root.dark {
+  color-scheme: dark;
+
+  --mw-canvas: #09090B;
+  --mw-surface: #121215;
+  --mw-surface-track: #17171B;
+  --mw-surface-tint: #1E1E24;
+
+  --mw-line: #27272D;
+  --mw-line-soft: #1F1F25;
+
+  --mw-ink-strong: #F5F2EB;
+  --mw-ink: #E6E3DC;
+  --mw-ink-muted: #A8A8B2;
+  --mw-ink-nav: #C9C9D1;
+  --mw-ink-placeholder: #7E7E8A;
+
+  --mw-band-deep: #0B0B0E;
+  --mw-band-brand: #111115;
+  --mw-band-muted: #18181D;
+  --mw-chip-active: #27272F;
+
+  --mw-brand-btn: #2A5F60;
+  --mw-brand-hover: #347172;
+  --mw-brand-ink: #79C2C3;
+  --mw-brand-line: #498A8B;
+
+  --mw-wine-btn: #8C2836;
+  --mw-wine-hover: #A33141;
+  --mw-wine-ink: #F2A7AE;
+  --mw-wine-line: #C76A75;
+  --mw-danger-bg: #2B1317;
+
+  --mw-gold-ink: #E6CF92;
+  --mw-flame: #C24112;
+  --mw-flame-hover: #A4350C;
+}
+
+@theme inline {
   --font-display: "Playfair Display", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-urdu: "Noto Nastaliq Urdu", "Segoe UI", Tahoma, serif;
 
-  --color-teal-deep: #1B3738;
-  --color-teal-brand: #315D5E;
-  --color-teal-hover: #264B4C;
-  --color-teal-mist: #E9F0EF;
+  --color-canvas: var(--mw-canvas);
+  --color-surface: var(--mw-surface);
+  --color-surface-track: var(--mw-surface-track);
+  --color-surface-tint: var(--mw-surface-tint);
 
-  --color-cream: #F6F3EC;
-  --color-ivory: #FCFBF8;
-  --color-stone-line: #DED8CA;
+  --color-line: var(--mw-line);
+  --color-line-soft: var(--mw-line-soft);
+
+  --color-ink-strong: var(--mw-ink-strong);
+  --color-ink: var(--mw-ink);
+  --color-ink-muted: var(--mw-ink-muted);
+  --color-ink-nav: var(--mw-ink-nav);
+  --color-ink-placeholder: var(--mw-ink-placeholder);
+
+  --color-band-deep: var(--mw-band-deep);
+  --color-band-brand: var(--mw-band-brand);
+  --color-band-muted: var(--mw-band-muted);
+  --color-chip-active: var(--mw-chip-active);
+
+  --color-brand-btn: var(--mw-brand-btn);
+  --color-brand-hover: var(--mw-brand-hover);
+  --color-brand-ink: var(--mw-brand-ink);
+  --color-brand-line: var(--mw-brand-line);
+
+  --color-wine-btn: var(--mw-wine-btn);
+  --color-wine-hover: var(--mw-wine-hover);
+  --color-wine-ink: var(--mw-wine-ink);
+  --color-wine-line: var(--mw-wine-line);
+  --color-danger-bg: var(--mw-danger-bg);
 
   --color-gold-soft: #E6CF92;
   --color-gold-bright: #F2E2B6;
-  --color-gold-ink: #7A5B14;
+  --color-gold-ink: var(--mw-gold-ink);
 
-  --color-maroon: #6E1F2A;
-  --color-maroon-soft: #F4E8EA;
-
-  --color-flame: #C24112;
-  --color-flame-hover: #A4350C;
-
-  --color-ink: #1D2828;
-  --color-ink-muted: #4A5656;
+  --color-flame: var(--mw-flame);
+  --color-flame-hover: var(--mw-flame-hover);
 }
 
 html {
   font-family: var(--font-sans);
   font-size: 16px;
   scroll-behavior: smooth;
-  background-color: var(--color-cream);
-  color: var(--color-ink);
+  background-color: var(--mw-canvas);
+  color: var(--mw-ink);
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--mw-canvas);
+  color: var(--mw-ink);
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+html.dark body {
+  letter-spacing: 0.005em;
 }
 
 html[dir="rtl"] body {
@@ -44,6 +153,23 @@ html[dir="rtl"] body {
 html[dir="rtl"] .font-display {
   font-family: var(--font-urdu), var(--font-display);
   line-height: 1.9;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS Safari auto-zoom on tap inside form fields */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
 }
 
 .font-latin {
@@ -60,6 +186,50 @@ html[dir="rtl"] .font-display {
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Safe-area helpers for installed PWA standalone viewports */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.bottom-dock {
+  bottom: calc(0.625rem + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-fab {
+  bottom: calc(5.125rem + env(safe-area-inset-bottom, 0px));
+}
+
+.chat-panel-pos {
+  bottom: calc(5.125rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .bottom-fab {
+    bottom: 1.5rem;
+  }
+  .chat-panel-pos {
+    bottom: 7.75rem;
+  }
+}
+
+/* Opacity-only route transition so nested position:sticky bars remain crisp */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-view-enter {
+  animation: view-enter 160ms ease-out;
 }
 
 /* Subtle compositor-only wok steam & warm ember rise on hero */
@@ -103,9 +273,13 @@ html[dir="rtl"] .font-display {
   html {
     scroll-behavior: auto;
   }
+  .animate-view-enter,
   .animate-steam,
   .animate-steam-delayed {
     animation: none;
+  }
+  .animate-steam,
+  .animate-steam-delayed {
     opacity: 0.1;
   }
 }

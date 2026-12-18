@@ -135,7 +135,7 @@ const ResolvedLocationMap: React.FC<InnerMapProps> = ({
 
   if (loading) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-[#E9F0EF] text-[#315D5E] text-sm">
+      <div className="w-full h-full flex items-center justify-center bg-surface-tint text-brand-ink text-sm">
         Loading map for G-15 Markaz, Islamabad...
       </div>
     );
@@ -211,10 +211,10 @@ export const LocationMap: React.FC<LocationMapProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-xl border border-[#DED8CA] bg-[#E9F0EF] ${className}`}
+      className={`relative w-full overflow-hidden rounded-xl border border-line bg-surface-tint ${className}`}
     >
       {showStaticCard ? (
-        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#1B3738] to-[#315D5E] text-[#F6F3EC]">
+        <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#1B3738] to-[#315D5E] dark:from-[#0E0E12] dark:to-[#18181F] text-[#F6F3EC]">
           <MapPin className="w-9 h-9 text-[#E6CF92] mb-3" />
           <p className="font-display text-xl font-semibold">{settings.brandName}</p>
           <p className="text-sm text-[#D7E2E0] mt-2 max-w-sm leading-relaxed">{settings.address}</p>

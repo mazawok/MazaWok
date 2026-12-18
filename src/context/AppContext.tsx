@@ -39,10 +39,15 @@ import {
   StaffRole,
 } from '../types';
 
+export type Theme = 'classic' | 'dark';
+
 interface AppContextValue {
   lang: Lang;
   setLang: (l: Lang) => void;
   toggleLang: () => void;
+  theme: Theme;
+  setTheme: (next: Theme) => void;
+  toggleTheme: () => void;
   t: Translations;
   categories: MenuCategory[];
   menuItems: MenuItem[];
@@ -79,6 +84,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 const CART_KEY = 'mazawok_cart_v1';
 const LANG_KEY = 'mazawok_lang_v1';
+const THEME_KEY = 'mazawok_theme_v1';
 
 function readStoredCart(): CartItem[] {
   try {
@@ -110,6 +116,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return saved === 'ur' ? 'ur' : 'en';
     } catch {
       return 'en';
+    }
+  });
+
+  const [theme, setThemeState] = useState<Theme>(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'classic';
+    } catch {
+      return 'classic';
     }
   });
 
@@ -155,10 +169,40 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, []);
 
+  const setTheme = useCallback((next: Theme) => {
+    setThemeState(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Ignore storage errors in restricted browsing modes.
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next: Theme = prev === 'dark' ? 'classic' : 'dark';
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // Ignore storage errors.
+      }
+      return next;
+    });
+  }, []);
+
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
   }, [lang]);
+
+  useEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', isDark ? '#09090B' : '#1B3738');
+    }
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -456,6 +500,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       lang,
       setLang,
       toggleLang,
+      theme,
+      setTheme,
+      toggleTheme,
       t: TRANSLATIONS[lang],
       categories,
       menuItems,
@@ -491,6 +538,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       lang,
       setLang,
       toggleLang,
+      theme,
+      setTheme,
+      toggleTheme,
       categories,
       menuItems,
       settings,

@@ -415,10 +415,10 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
   return (
     <div className="space-y-6">
       {!usingCloudData && (
-        <div className="bg-[#FCFBF8] border border-[#C24112]/40 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="text-sm text-[#1D2828]">
-            <p className="font-semibold text-[#1B3738]">Viewing bundled menu preview</p>
-            <p className="text-[#4A5656] mt-0.5">
+        <div className="bg-surface border border-[#C24112]/40 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="text-sm text-ink">
+            <p className="font-semibold text-ink-strong">Viewing bundled menu preview</p>
+            <p className="text-ink-muted mt-0.5">
               {isOwner
                 ? 'Publish the 9 categories and 50 dishes to your cloud database before editing prices or toggling availability.'
                 : 'Ask a café owner to publish the default menu to the cloud before toggling item availability.'}
@@ -428,7 +428,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
             <button
               type="button"
               onClick={() => void onPublishDefaults()}
-              className="px-4 py-2.5 rounded-lg bg-[#C24112] text-white text-sm font-semibold hover:bg-[#A4350C] cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 rounded-lg bg-flame text-white text-sm font-semibold hover:bg-flame-hover cursor-pointer whitespace-nowrap shrink-0"
             >
               Publish Default Menu
             </button>
@@ -440,21 +440,21 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3 flex-1">
           <div className="relative flex-1 min-w-[220px] max-w-sm">
-            <Search className="w-4 h-4 text-[#4A5656] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search dishes..."
               aria-label="Search dishes"
-              className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#FCFBF8] border border-[#DED8CA] text-sm focus:outline-none focus:border-[#315D5E]"
+              className="w-full pl-9 pr-3 py-2 rounded-lg bg-surface border border-line text-sm focus:outline-none focus:border-brand-line"
             />
           </div>
           <select
             value={catFilter}
             onChange={(e) => setCatFilter(e.target.value)}
             aria-label="Filter by category"
-            className="px-3 py-2 rounded-lg bg-[#FCFBF8] border border-[#DED8CA] text-sm focus:outline-none focus:border-[#315D5E]"
+            className="px-3 py-2 rounded-lg bg-surface border border-line text-sm focus:outline-none focus:border-brand-line"
           >
             <option value="all">All categories ({menuItems.length})</option>
             {sortedCategories.map((c) => (
@@ -470,7 +470,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
             <button
               type="button"
               onClick={() => setShowCategories((prev) => !prev)}
-              className="px-3.5 py-2 rounded-lg border border-[#DED8CA] bg-[#FCFBF8] text-sm font-medium text-[#1B3738] hover:bg-[#E9F0EF] cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 rounded-lg border border-line bg-surface text-sm font-medium text-ink-strong hover:bg-surface-tint cursor-pointer whitespace-nowrap"
             >
               {showCategories ? 'Hide Categories' : `Categories (${sortedCategories.length})`}
             </button>
@@ -478,7 +478,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
               type="button"
               disabled={!usingCloudData}
               onClick={openNewDish}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] disabled:opacity-45 disabled:pointer-events-none cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-45 disabled:pointer-events-none cursor-pointer whitespace-nowrap"
             >
               <Plus className="w-4 h-4" />
               <span>Add Dish</span>
@@ -489,27 +489,27 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
 
       {/* Category Manager Drawer */}
       {isOwner && showCategories && (
-        <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-5 space-y-4">
+        <div className="bg-surface border border-line rounded-xl p-5 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="font-display text-lg font-semibold text-[#1B3738]">Menu Categories</h3>
+            <h3 className="font-display text-lg font-semibold text-ink-strong">Menu Categories</h3>
             <button
               type="button"
               disabled={!usingCloudData}
               onClick={openNewCategory}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#315D5E]/40 text-xs font-semibold text-[#1B3738] hover:bg-[#E9F0EF] disabled:opacity-45 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-line/40 text-xs font-semibold text-ink-strong hover:bg-surface-tint disabled:opacity-45 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>New Category</span>
             </button>
           </div>
-          <div className="divide-y divide-[#EAE4D7] border-t border-[#EAE4D7]">
+          <div className="divide-y divide-line-soft border-t border-line-soft">
             {sortedCategories.map((cat) => (
               <div key={cat.id} className="py-3 flex flex-wrap items-center justify-between gap-3 text-sm">
                 <div className="min-w-0">
-                  <span className="text-xs text-[#4A5656] tabular-nums mr-2">#{cat.sortOrder}</span>
-                  <span className="font-semibold text-[#1B3738]">{cat.name}</span>
-                  {cat.nameUr && <span className="text-[#4A5656] ml-2 font-urdu">{cat.nameUr}</span>}
-                  <span className="text-xs text-[#4A5656] ml-2">
+                  <span className="text-xs text-ink-muted tabular-nums mr-2">#{cat.sortOrder}</span>
+                  <span className="font-semibold text-ink-strong">{cat.name}</span>
+                  {cat.nameUr && <span className="text-ink-muted ml-2 font-urdu">{cat.nameUr}</span>}
+                  <span className="text-xs text-ink-muted ml-2">
                     · {dishCountByCategory[cat.id] || 0} dishes
                   </span>
                 </div>
@@ -518,7 +518,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     type="button"
                     disabled={!usingCloudData}
                     onClick={() => openEditCategory(cat)}
-                    className="px-2.5 py-1 rounded-md border border-[#DED8CA] text-xs font-medium text-[#1B3738] hover:bg-[#F6F3EC] disabled:opacity-45 cursor-pointer"
+                    className="px-2.5 py-1 rounded-md border border-line text-xs font-medium text-ink-strong hover:bg-canvas disabled:opacity-45 cursor-pointer"
                   >
                     Edit
                   </button>
@@ -528,14 +528,14 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                         type="button"
                         disabled={busyId === cat.id}
                         onClick={() => void handleDeleteCategory(cat)}
-                        className="px-2.5 py-1 rounded-md bg-[#6E1F2A] text-white text-xs font-semibold cursor-pointer"
+                        className="px-2.5 py-1 rounded-md bg-wine-btn text-white text-xs font-semibold cursor-pointer"
                       >
                         Confirm
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteCatId(null)}
-                        className="px-2 py-1 text-xs text-[#4A5656] cursor-pointer"
+                        className="px-2 py-1 text-xs text-ink-muted cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -545,7 +545,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                       type="button"
                       disabled={!usingCloudData}
                       onClick={() => setConfirmDeleteCatId(cat.id)}
-                      className="px-2.5 py-1 rounded-md border border-[#6E1F2A]/30 text-xs font-medium text-[#6E1F2A] hover:bg-[#6E1F2A]/10 disabled:opacity-45 cursor-pointer"
+                      className="px-2.5 py-1 rounded-md border border-wine-line/30 text-xs font-medium text-wine-ink hover:bg-wine-btn/15 disabled:opacity-45 cursor-pointer"
                     >
                       Delete
                     </button>
@@ -558,11 +558,11 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
       )}
 
       {/* Dish list */}
-      <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl overflow-hidden">
+      <div className="bg-surface border border-line rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="bg-[#F6F3EC] border-b border-[#DED8CA] text-xs text-[#4A5656]">
+              <tr className="bg-canvas border-b border-line text-xs text-ink-muted">
                 <th className="py-3 px-4 font-semibold">Dish</th>
                 <th className="py-3 px-4 font-semibold">Category</th>
                 <th className="py-3 px-4 font-semibold text-right">Single</th>
@@ -571,24 +571,24 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                 {isOwner && <th className="py-3 px-4 font-semibold text-right">Actions</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EAE4D7]">
+            <tbody className="divide-y divide-line-soft">
               {filteredItems.map((item) => (
-                <tr key={item.id} className={item.available ? '' : 'bg-[#F6F3EC]/60 opacity-75'}>
+                <tr key={item.id} className={item.available ? '' : 'bg-canvas/60 opacity-75'}>
                   <td className="py-3 px-4">
-                    <p className="font-semibold text-[#1B3738]">{item.name}</p>
-                    <p className="text-xs text-[#4A5656]">
+                    <p className="font-semibold text-ink-strong">{item.name}</p>
+                    <p className="text-xs text-ink-muted">
                       {item.protein}
                       {item.badge ? ` · ${item.badge}` : ''}
                       {item.featured ? ' · Featured' : ''}
                     </p>
                   </td>
-                  <td className="py-3 px-4 text-[#4A5656] whitespace-nowrap">
+                  <td className="py-3 px-4 text-ink-muted whitespace-nowrap">
                     {categoryNameMap[item.categoryId] || item.categoryId}
                   </td>
                   <td className="py-3 px-4 text-right font-semibold tabular-nums whitespace-nowrap">
                     {formatPkr(item.singlePrice)}
                   </td>
-                  <td className="py-3 px-4 text-right text-[#4A5656] tabular-nums whitespace-nowrap">
+                  <td className="py-3 px-4 text-right text-ink-muted tabular-nums whitespace-nowrap">
                     {item.familyPrice !== null ? formatPkr(item.familyPrice) : '—'}
                   </td>
                   <td className="py-3 px-4 text-center">
@@ -598,8 +598,8 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                       onClick={() => void handleToggleAvailable(item)}
                       className={`px-3 py-1 rounded-md text-xs font-semibold border transition-colors cursor-pointer disabled:opacity-45 ${
                         item.available
-                          ? 'bg-[#E9F0EF] border-[#315D5E]/35 text-[#1B3738] hover:bg-[#315D5E] hover:text-white'
-                          : 'bg-[#FCFBF8] border-[#6E1F2A]/35 text-[#6E1F2A] hover:bg-[#6E1F2A] hover:text-white'
+                          ? 'bg-surface-tint border-brand-line/35 text-ink-strong hover:bg-brand-btn hover:text-white'
+                          : 'bg-surface border-wine-line/35 text-wine-ink hover:bg-wine-btn hover:text-white'
                       }`}
                     >
                       {busyId === item.id ? 'Saving...' : item.available ? 'In Stock' : 'Sold Out'}
@@ -613,14 +613,14 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                             type="button"
                             disabled={busyId === item.id}
                             onClick={() => void handleDeleteDish(item)}
-                            className="px-2.5 py-1 rounded-md bg-[#6E1F2A] text-white text-xs font-semibold cursor-pointer"
+                            className="px-2.5 py-1 rounded-md bg-wine-btn text-white text-xs font-semibold cursor-pointer"
                           >
                             Delete
                           </button>
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteDishId(null)}
-                            className="px-2 py-1 text-xs text-[#4A5656] cursor-pointer"
+                            className="px-2 py-1 text-xs text-ink-muted cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -632,7 +632,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                             disabled={!usingCloudData}
                             onClick={() => openEditDish(item)}
                             aria-label={`Edit ${item.name}`}
-                            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#315D5E] hover:bg-[#E9F0EF] disabled:opacity-40 cursor-pointer"
+                            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-brand-ink hover:bg-surface-tint disabled:opacity-40 cursor-pointer"
                           >
                             <Pencil className="w-4 h-4" />
                           </button>
@@ -641,7 +641,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                             disabled={!usingCloudData}
                             onClick={() => setConfirmDeleteDishId(item.id)}
                             aria-label={`Delete ${item.name}`}
-                            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#6E1F2A] hover:bg-[#6E1F2A]/10 disabled:opacity-40 cursor-pointer"
+                            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-wine-ink hover:bg-wine-btn/15 disabled:opacity-40 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -653,7 +653,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
               ))}
               {filteredItems.length === 0 && (
                 <tr>
-                  <td colSpan={isOwner ? 6 : 5} className="py-10 text-center text-[#4A5656]">
+                  <td colSpan={isOwner ? 6 : 5} className="py-10 text-center text-ink-muted">
                     No dishes match this filter.
                   </td>
                 </tr>
@@ -666,21 +666,21 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
       {/* Add / Edit Dish Modal */}
       {dishModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102223]/60"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102223]/60 dark:bg-black/75"
           role="dialog"
           aria-modal="true"
           aria-label={dishModal.id ? 'Edit dish' : 'Add dish'}
         >
-          <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="px-6 py-4 border-b border-[#DED8CA] flex items-center justify-between sticky top-0 bg-[#FCFBF8]">
-              <h3 className="font-display text-xl font-semibold text-[#1B3738]">
+          <div className="bg-surface border border-line rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="px-6 py-4 border-b border-line flex items-center justify-between sticky top-0 bg-surface">
+              <h3 className="font-display text-xl font-semibold text-ink-strong">
                 {dishModal.id ? 'Edit Dish' : 'Add New Dish'}
               </h3>
               <button
                 type="button"
                 onClick={() => setDishModal(null)}
                 aria-label="Close modal"
-                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#4A5656] hover:bg-[#F6F3EC] cursor-pointer"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-ink-muted hover:bg-canvas cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -688,7 +688,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
             <form onSubmit={handleSaveDish} className="p-6 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Name (English) *
                   </label>
                   <input
@@ -697,11 +697,11 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     maxLength={FIELD_LIMITS.dishName}
                     value={dishModal.name}
                     onChange={(e) => setDishModal({ ...dishModal, name: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Name (Urdu)
                   </label>
                   <input
@@ -710,20 +710,20 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     maxLength={FIELD_LIMITS.dishNameUr}
                     value={dishModal.nameUr}
                     onChange={(e) => setDishModal({ ...dishModal, nameUr: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Category *
                   </label>
                   <select
                     value={dishModal.categoryId}
                     onChange={(e) => setDishModal({ ...dishModal, categoryId: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   >
                     {sortedCategories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -733,7 +733,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Single Price (PKR) *
                   </label>
                   <input
@@ -743,11 +743,11 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     max={FIELD_LIMITS.maxPrice}
                     value={dishModal.singlePrice}
                     onChange={(e) => setDishModal({ ...dishModal, singlePrice: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Family Price (PKR, optional)
                   </label>
                   <input
@@ -757,20 +757,20 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     placeholder="Leave blank if Single only"
                     value={dishModal.familyPrice}
                     onChange={(e) => setDishModal({ ...dishModal, familyPrice: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm tabular-nums"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">Protein</label>
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">Protein</label>
                   <select
                     value={dishModal.protein}
                     onChange={(e) =>
                       setDishModal({ ...dishModal, protein: e.target.value as ProteinTag })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   >
                     {PROTEIN_OPTIONS.map((p) => (
                       <option key={p.value} value={p.value}>
@@ -780,13 +780,13 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">Badge</label>
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">Badge</label>
                   <select
                     value={dishModal.badge}
                     onChange={(e) =>
                       setDishModal({ ...dishModal, badge: e.target.value as DishBadge })
                     }
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   >
                     {BADGE_OPTIONS.map((b) => (
                       <option key={b.label} value={b.value}>
@@ -796,7 +796,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Sort Order
                   </label>
                   <input
@@ -805,13 +805,13 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     max={9999}
                     value={dishModal.sortOrder}
                     onChange={(e) => setDishModal({ ...dishModal, sortOrder: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm tabular-nums"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                <label className="block text-xs font-semibold text-ink-muted mb-1">
                   Description (English)
                 </label>
                 <textarea
@@ -819,12 +819,12 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   maxLength={FIELD_LIMITS.dishDesc}
                   value={dishModal.description}
                   onChange={(e) => setDishModal({ ...dishModal, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                <label className="block text-xs font-semibold text-ink-muted mb-1">
                   Description (Urdu)
                 </label>
                 <textarea
@@ -833,13 +833,13 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   maxLength={FIELD_LIMITS.dishDescUr}
                   value={dishModal.descriptionUr}
                   onChange={(e) => setDishModal({ ...dishModal, descriptionUr: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Bundled Photo Preset
                   </label>
                   <select
@@ -849,7 +849,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                         setDishModal({ ...dishModal, imageUrl: e.target.value });
                       }
                     }}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   >
                     {BUNDLED_PHOTO_OPTIONS.map((opt) => (
                       <option key={opt.label} value={opt.value}>
@@ -862,7 +862,7 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Or Custom Photo URL (https://)
                   </label>
                   <input
@@ -871,46 +871,46 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     placeholder="https://..."
                     value={dishModal.imageUrl}
                     onChange={(e) => setDishModal({ ...dishModal, imageUrl: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   />
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-1">
-                <label className="inline-flex items-center gap-2 text-sm text-[#1D2828] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-sm text-ink cursor-pointer">
                   <input
                     type="checkbox"
                     checked={dishModal.available}
                     onChange={(e) => setDishModal({ ...dishModal, available: e.target.checked })}
-                    className="w-4 h-4 accent-[#315D5E]"
+                    className="w-4 h-4 accent-brand-btn"
                   />
                   <span>Available to order</span>
                 </label>
-                <label className="inline-flex items-center gap-2 text-sm text-[#1D2828] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-sm text-ink cursor-pointer">
                   <input
                     type="checkbox"
                     checked={dishModal.featured}
                     onChange={(e) => setDishModal({ ...dishModal, featured: e.target.checked })}
-                    className="w-4 h-4 accent-[#315D5E]"
+                    className="w-4 h-4 accent-brand-btn"
                   />
                   <span>Featured on Home page</span>
                 </label>
               </div>
 
-              {dishError && <p className="text-sm font-medium text-[#6E1F2A]">{dishError}</p>}
+              {dishError && <p className="text-sm font-medium text-wine-ink">{dishError}</p>}
 
-              <div className="pt-3 border-t border-[#EAE4D7] flex justify-end gap-3">
+              <div className="pt-3 border-t border-line-soft flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setDishModal(null)}
-                  className="px-4 py-2 rounded-lg border border-[#DED8CA] text-sm font-medium text-[#4A5656] cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink-muted cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={dishSaving}
-                  className="px-5 py-2 rounded-lg bg-[#C24112] text-white text-sm font-semibold hover:bg-[#A4350C] disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-flame text-white text-sm font-semibold hover:bg-flame-hover disabled:opacity-50 cursor-pointer"
                 >
                   {dishSaving ? 'Saving...' : 'Save Dish'}
                 </button>
@@ -923,28 +923,28 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
       {/* Add / Edit Category Modal */}
       {catModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102223]/60"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#102223]/60 dark:bg-black/75"
           role="dialog"
           aria-modal="true"
           aria-label={catModal.id ? 'Edit category' : 'Add category'}
         >
-          <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl w-full max-w-lg">
-            <div className="px-6 py-4 border-b border-[#DED8CA] flex items-center justify-between">
-              <h3 className="font-display text-xl font-semibold text-[#1B3738]">
+          <div className="bg-surface border border-line rounded-xl w-full max-w-lg">
+            <div className="px-6 py-4 border-b border-line flex items-center justify-between">
+              <h3 className="font-display text-xl font-semibold text-ink-strong">
                 {catModal.id ? 'Edit Category' : 'Add Category'}
               </h3>
               <button
                 type="button"
                 onClick={() => setCatModal(null)}
                 aria-label="Close modal"
-                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#4A5656] hover:bg-[#F6F3EC] cursor-pointer"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-ink-muted hover:bg-canvas cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleSaveCategory} className="p-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                <label className="block text-xs font-semibold text-ink-muted mb-1">
                   Name (English) *
                 </label>
                 <input
@@ -953,12 +953,12 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   maxLength={FIELD_LIMITS.categoryName}
                   value={catModal.name}
                   onChange={(e) => setCatModal({ ...catModal, name: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Name (Urdu)
                   </label>
                   <input
@@ -967,11 +967,11 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     maxLength={FIELD_LIMITS.categoryNameUr}
                     value={catModal.nameUr}
                     onChange={(e) => setCatModal({ ...catModal, nameUr: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                  <label className="block text-xs font-semibold text-ink-muted mb-1">
                     Sort Order
                   </label>
                   <input
@@ -980,12 +980,12 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                     max={999}
                     value={catModal.sortOrder}
                     onChange={(e) => setCatModal({ ...catModal, sortOrder: e.target.value })}
-                    className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm tabular-nums"
+                    className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm tabular-nums"
                   />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                <label className="block text-xs font-semibold text-ink-muted mb-1">
                   Short Description (English)
                 </label>
                 <input
@@ -993,11 +993,11 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   maxLength={FIELD_LIMITS.categoryDesc}
                   value={catModal.description}
                   onChange={(e) => setCatModal({ ...catModal, description: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+                <label className="block text-xs font-semibold text-ink-muted mb-1">
                   Short Description (Urdu)
                 </label>
                 <input
@@ -1006,22 +1006,22 @@ export const AdminMenuTab: React.FC<AdminMenuTabProps> = ({
                   maxLength={FIELD_LIMITS.categoryDescUr}
                   value={catModal.descriptionUr}
                   onChange={(e) => setCatModal({ ...catModal, descriptionUr: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                  className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
                 />
               </div>
-              {catError && <p className="text-sm font-medium text-[#6E1F2A]">{catError}</p>}
-              <div className="pt-3 border-t border-[#EAE4D7] flex justify-end gap-3">
+              {catError && <p className="text-sm font-medium text-wine-ink">{catError}</p>}
+              <div className="pt-3 border-t border-line-soft flex justify-end gap-3">
                 <button
                   type="button"
                   onClick={() => setCatModal(null)}
-                  className="px-4 py-2 rounded-lg border border-[#DED8CA] text-sm font-medium text-[#4A5656] cursor-pointer"
+                  className="px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink-muted cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={catSaving}
-                  className="px-5 py-2 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] disabled:opacity-50 cursor-pointer"
+                  className="px-5 py-2 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-50 cursor-pointer"
                 >
                   {catSaving ? 'Saving...' : 'Save Category'}
                 </button>

@@ -32,21 +32,21 @@ export class ErrorBoundary extends React.Component<{ children: React.ReactNode }
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F6F3EC] text-[#1D2828] flex items-center justify-center px-6">
-          <div className="max-w-md w-full bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-8 text-center">
+        <div className="min-h-screen bg-canvas text-ink flex items-center justify-center px-6">
+          <div className="max-w-md w-full bg-surface border border-line rounded-xl p-8 text-center">
             <img
               src="/assets/maza-wok-logo.png"
               alt="Maza Wok"
               className="w-16 h-16 rounded-full mx-auto mb-4"
             />
-            <h1 className="font-display text-2xl font-semibold text-[#1B3738] mb-2">
+            <h1 className="font-display text-2xl font-semibold text-ink-strong mb-2">
               Unable to load page
             </h1>
-            <p className="text-[#4A5656] text-base mb-6">{this.state.message}</p>
+            <p className="text-ink-muted text-base mb-6">{this.state.message}</p>
             <button
               type="button"
               onClick={() => window.location.assign('/')}
-              className="px-5 py-2.5 rounded-lg bg-[#315D5E] text-[#FAF7F0] text-sm font-semibold hover:bg-[#264B4C] transition-colors cursor-pointer"
+              className="px-5 py-2.5 rounded-lg bg-brand-btn text-[#FAF7F0] text-sm font-semibold hover:bg-brand-hover transition-colors cursor-pointer"
             >
               Return Home
             </button>

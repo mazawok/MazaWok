@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, ExternalLink, Globe, Mail, MapPin, Phone, Plus } from 'lucide-react';
+import { ArrowRight, ExternalLink, Mail, MapPin, Phone, Plus } from 'lucide-react';
 import { WhatsAppIcon } from '../components/BrandIcons';
 import { LocationMap } from '../components/LocationMap';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 import { SafeImage } from '../components/SafeImage';
 import { useApp } from '../context/AppContext';
 import { ASSETS } from '../data/assets';
@@ -17,7 +18,7 @@ import {
 import { Link } from '../lib/router';
 
 export const HomePage: React.FC = () => {
-  const { t, lang, toggleLang, settings, categories, menuItems, reviews, addToCart } = useApp();
+  const { t, lang, settings, categories, menuItems, reviews, addToCart } = useApp();
   const [placeUri, setPlaceUri] = useState<string | undefined>(undefined);
 
   const openStatus = getOpenStatus(settings.openTime, settings.closeTime, settings.closedDay);
@@ -93,7 +94,7 @@ export const HomePage: React.FC = () => {
   return (
     <div>
       {/* Band 1: Full-bleed editorial Hero */}
-      <section className="relative bg-[#142A2B] text-[#FAF7F0] overflow-hidden">
+      <section className="relative bg-[#142A2B] dark:bg-[#09090B] text-[#FAF7F0] overflow-hidden">
         <div className="absolute inset-0">
           <SafeImage
             src={ASSETS.heroWok}
@@ -101,8 +102,8 @@ export const HomePage: React.FC = () => {
             loading="eager"
             className="w-full h-full object-cover object-center md:object-[70%_center]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#102425]/95 via-[#142C2D]/82 to-[#142C2D]/35" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#102425]/70 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E2021]/95 via-[#142C2D]/88 to-[#142C2D]/58 md:via-[#142C2D]/82 md:to-[#142C2D]/35 dark:from-[#09090B]/95 dark:via-[#09090B]/88 dark:to-[#09090B]/60 md:dark:via-[#09090B]/84 md:dark:to-[#09090B]/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E2021]/85 md:from-[#102425]/70 dark:from-[#09090B]/88 md:dark:from-[#09090B]/80 via-transparent to-[#0E2021]/30 md:to-transparent" />
           {/* Subtle compositor-only rising steam haze */}
           <div
             aria-hidden="true"
@@ -114,59 +115,59 @@ export const HomePage: React.FC = () => {
           />
         </div>
 
-        <div className="relative max-w-6xl mx-auto px-4 md:px-6 py-16 md:py-24 lg:py-28">
+        <div className="relative max-w-6xl mx-auto px-4 md:px-6 py-9 md:py-24 lg:py-28">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
               <img
                 src={ASSETS.logo}
                 alt="Maza Wok – Chinese & Thai Café"
-                className="w-16 h-16 md:w-20 md:h-20 rounded-full shrink-0 shadow-md"
+                className="w-13 h-13 md:w-20 md:h-20 rounded-full shrink-0 shadow-md"
               />
-              <div className="text-sm text-[#F2E2B6] leading-snug">
-                <p className="font-medium">{t.home.kicker}</p>
+              <div className="text-xs md:text-sm text-[#F2E2B6] leading-snug min-w-0">
+                <p className="font-medium truncate">{t.home.kicker}</p>
                 <p className="text-[#D7E2E0] mt-0.5 text-xs md:text-sm">{statusText}</p>
               </div>
             </div>
 
-            <h1 className="font-display font-semibold text-balance text-[#FAF7F0] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.12] tracking-tight">
+            <h1 className="font-display font-semibold text-balance text-[#FAF7F0] text-[clamp(1.85rem,7vw,3.75rem)] md:text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.12] tracking-tight">
               {t.home.headline}
             </h1>
 
-            <p className="mt-5 text-base md:text-lg text-[#E2ECEA] leading-relaxed max-w-xl">
+            <p className="mt-3 md:mt-5 text-[15px] md:text-lg text-[#E2ECEA] leading-relaxed max-w-xl">
               {t.home.subcopy}
             </p>
 
-            {/* Primary CTA + quiet secondary actions */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {/* Primary CTA + paired secondary actions */}
+            <div className="mt-6 md:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-4">
               <a
                 href={waQuickUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#C24112] text-white text-sm md:text-base font-semibold hover:bg-[#A4350C] transition-colors min-h-[46px] whitespace-nowrap"
+                className="col-span-2 sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl sm:rounded-lg bg-flame text-white text-sm md:text-base font-semibold hover:bg-flame-hover active:scale-[0.99] transition-all min-h-[48px] sm:min-h-[46px] whitespace-nowrap"
               >
-                <WhatsAppIcon className="w-5 h-5" />
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
                 <span>{t.home.orderWhatsapp}</span>
               </a>
               <Link
                 to="/menu"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[#FAF7F0]/45 text-[#FAF7F0] text-sm md:text-base font-medium hover:bg-white/10 transition-colors min-h-[46px] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-lg border border-[#FAF7F0]/45 bg-white/5 sm:bg-transparent text-[#FAF7F0] text-xs sm:text-sm md:text-base font-medium hover:bg-white/10 active:scale-[0.99] transition-all min-h-[44px] sm:min-h-[46px] whitespace-nowrap"
               >
                 <span>{t.home.viewMenu}</span>
-                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 rtl:rotate-180 shrink-0" />
               </Link>
               <a
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-[#F2E2B6] hover:text-white underline underline-offset-4 whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-2 py-2.5 sm:py-2 rounded-xl sm:rounded-none border border-[#F2E2B6]/40 sm:border-0 text-xs sm:text-sm font-medium text-[#F2E2B6] hover:text-white hover:bg-white/10 sm:hover:bg-transparent sm:underline underline-offset-4 min-h-[44px] sm:min-h-0 whitespace-nowrap transition-colors"
               >
                 <span>{t.home.getDirections}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
             </div>
 
-            {/* Quiet utility metadata + mobile language toggle */}
-            <div className="mt-10 pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs md:text-sm text-[#D7E2E0]">
+            {/* Quiet utility metadata + mobile install prompt */}
+            <div className="mt-6 md:mt-10 pt-4 md:pt-5 border-t border-white/15 flex flex-wrap items-center gap-x-4 md:gap-x-5 gap-y-2 text-xs md:text-sm text-[#D7E2E0]">
               <span className="font-latin tabular-nums">
                 {formatTime12h(settings.openTime)} – {formatTime12h(settings.closeTime)} (PKT)
               </span>
@@ -177,32 +178,29 @@ export const HomePage: React.FC = () => {
               >
                 {settings.phonePrimary}
               </a>
-              <button
-                type="button"
-                onClick={toggleLang}
-                className="md:hidden ms-auto inline-flex items-center gap-1.5 text-[#F2E2B6] font-medium cursor-pointer"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                <span>{lang === 'en' ? 'اردو' : 'English'}</span>
-              </button>
+              <div className="md:hidden ms-auto">
+                <PWAInstallButton variant="utility" />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Band 2: Signature Dishes (Warm cream canvas) */}
-      <section className="bg-[#F6F3EC] py-16 md:py-24">
+      <section className="bg-canvas py-10 md:py-24">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4 mb-6 md:mb-10">
             <div>
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#1B3738] tracking-tight">
+              <h2 className="font-display text-2xl md:text-4xl font-semibold text-ink-strong tracking-tight">
                 {t.home.signaturesHeading}
               </h2>
-              <p className="mt-2 text-base text-[#4A5656] max-w-xl">{t.home.signaturesSub}</p>
+              <p className="mt-1.5 md:mt-2 text-sm md:text-base text-ink-muted max-w-xl">
+                {t.home.signaturesSub}
+              </p>
             </div>
             <Link
               to="/menu"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#6E1F2A] hover:text-[#1B3738] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-wine-ink hover:text-ink-strong transition-colors whitespace-nowrap shrink-0"
             >
               <span>
                 {t.home.exploreFullMenu} ({availableCount})
@@ -212,16 +210,16 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 3-column uniform photo grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-7">
             {photoSignatures.map((dish) => {
               const title = lang === 'ur' && dish.nameUr ? dish.nameUr : dish.name;
               const desc = lang === 'ur' && dish.descriptionUr ? dish.descriptionUr : dish.description;
               return (
                 <article
                   key={dish.id}
-                  className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
+                  className="bg-surface border border-line rounded-2xl md:rounded-xl overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#234546]">
+                  <div className="aspect-[16/10] md:aspect-[4/3] w-full overflow-hidden bg-band-muted">
                     <SafeImage
                       src={dish.imageUrl || ''}
                       alt={dish.name}
@@ -229,27 +227,27 @@ export const HomePage: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6 flex flex-col flex-1">
-                    <p className="text-xs text-[#6E1F2A] font-medium">
+                  <div className="p-4 md:p-6 flex flex-col flex-1">
+                    <p className="text-xs text-wine-ink font-medium">
                       {categoryNameMap[dish.categoryId] || dish.categoryId}
                       {dish.badge ? ` · ${dish.badge}` : ''}
                     </p>
-                    <h3 className="font-display text-xl font-semibold text-[#1B3738] mt-1.5 leading-snug">
+                    <h3 className="font-display text-xl font-semibold text-ink-strong mt-1.5 leading-snug">
                       {title}
                     </h3>
                     {desc && (
-                      <p className="text-sm text-[#4A5656] mt-2 leading-relaxed line-clamp-2">
+                      <p className="text-sm text-ink-muted mt-2 leading-relaxed line-clamp-2">
                         {desc}
                       </p>
                     )}
 
-                    <div className="mt-auto pt-5 border-t border-[#EAE4D7] flex items-center justify-between gap-3">
+                    <div className="mt-auto pt-4 md:pt-5 border-t border-line-soft flex items-center justify-between gap-3">
                       <div className="font-latin tabular-nums">
-                        <p className="text-base font-semibold text-[#1B3738]">
+                        <p className="text-base font-semibold text-ink-strong">
                           {formatPkr(dish.singlePrice)}
                         </p>
                         {dish.familyPrice !== null && (
-                          <p className="text-xs text-[#4A5656]">
+                          <p className="text-xs text-ink-muted">
                             {t.menu.family}: {formatPkr(dish.familyPrice)}
                           </p>
                         )}
@@ -260,14 +258,14 @@ export const HomePage: React.FC = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`${t.menu.whatsappItem}: ${dish.name}`}
-                          className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[#DED8CA] text-[#315D5E] hover:bg-[#E9F0EF] transition-colors"
+                          className="w-10 h-10 md:w-9 md:h-9 inline-flex items-center justify-center rounded-xl md:rounded-lg border border-line text-brand-ink hover:bg-surface-tint transition-colors"
                         >
                           <WhatsAppIcon className="w-4 h-4" />
                         </a>
                         <button
                           type="button"
                           onClick={() => addToCart(dish, 'Single')}
-                          className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] transition-colors cursor-pointer min-h-[36px]"
+                          className="inline-flex items-center gap-1 px-4 md:px-3.5 py-2 rounded-xl md:rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover active:scale-[0.98] transition-all cursor-pointer min-h-[40px] md:min-h-[36px]"
                         >
                           <Plus className="w-4 h-4" />
                           <span>{t.menu.add}</span>
@@ -282,25 +280,25 @@ export const HomePage: React.FC = () => {
 
           {/* Typographic companion row for 3 more evening favourites */}
           {companionSignatures.length > 0 && (
-            <div className="mt-12 pt-8 border-t border-[#DED8CA]">
-              <p className="text-sm font-semibold text-[#6E1F2A] mb-5">{t.home.alsoPopular}</p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6">
+            <div className="mt-9 md:mt-12 pt-6 md:pt-8 border-t border-line">
+              <p className="text-sm font-semibold text-wine-ink mb-4 md:mb-5">{t.home.alsoPopular}</p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-4 md:gap-y-6">
                 {companionSignatures.map((dish) => {
                   const title = lang === 'ur' && dish.nameUr ? dish.nameUr : dish.name;
                   return (
                     <div
                       key={dish.id}
-                      className="flex items-start justify-between gap-4 pb-5 border-b border-[#DED8CA]"
+                      className="flex items-start justify-between gap-4 pb-5 border-b border-line"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs text-[#4A5656]">
+                        <p className="text-xs text-ink-muted">
                           {categoryNameMap[dish.categoryId]}
                           {dish.badge ? ` · ${dish.badge}` : ''}
                         </p>
-                        <h3 className="font-semibold text-base text-[#1B3738] mt-0.5 leading-snug">
+                        <h3 className="font-semibold text-base text-ink-strong mt-0.5 leading-snug">
                           {title}
                         </h3>
-                        <p className="text-sm text-[#4A5656] mt-1 font-latin tabular-nums">
+                        <p className="text-sm text-ink-muted mt-1 font-latin tabular-nums">
                           {formatPkr(dish.singlePrice)}
                           {dish.familyPrice !== null
                             ? ` / ${formatPkr(dish.familyPrice)} ${t.menu.family}`
@@ -311,7 +309,7 @@ export const HomePage: React.FC = () => {
                         type="button"
                         onClick={() => addToCart(dish, 'Single')}
                         aria-label={`${t.menu.add} ${dish.name}`}
-                        className="mt-1 px-3 py-1.5 rounded-lg border border-[#315D5E]/35 text-[#1B3738] text-xs font-semibold hover:bg-[#315D5E] hover:text-white transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                        className="mt-0.5 px-3.5 py-2 md:px-3 md:py-1.5 rounded-xl md:rounded-lg border border-brand-line/35 text-ink-strong text-xs font-semibold hover:bg-brand-btn hover:text-white active:scale-[0.98] transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[36px] md:min-h-0"
                       >
                         + {t.menu.add}
                       </button>
@@ -325,9 +323,9 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Band 3: The Café & Atmosphere (Deep teal brand band) */}
-      <section className="bg-[#315D5E] text-[#FAF7F0] py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div className="lg:col-span-7 overflow-hidden rounded-xl bg-[#1B3738]">
+      <section className="bg-band-brand text-[#FAF7F0] border-y border-transparent dark:border-line py-10 md:py-24">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-stretch">
+          <div className="lg:col-span-7 overflow-hidden rounded-2xl md:rounded-xl bg-band-muted">
             <SafeImage
               src={ASSETS.interior}
               alt="Maza Wok dining room interior with deep teal walls, marble tables, maroon velvet chairs, and warm brass pendant lights"
@@ -335,10 +333,12 @@ export const HomePage: React.FC = () => {
             />
           </div>
           <div className="lg:col-span-5 flex flex-col justify-center">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-balance leading-tight">
+            <h2 className="font-display text-2xl md:text-4xl font-semibold text-balance leading-tight">
               {t.home.cafeHeading}
             </h2>
-            <p className="mt-4 text-base text-[#E3ECEA] leading-relaxed">{t.home.cafeBody}</p>
+            <p className="mt-3 md:mt-4 text-sm md:text-base text-[#E3ECEA] leading-relaxed">
+              {t.home.cafeBody}
+            </p>
 
             <dl className="mt-7 divide-y divide-white/15 border-y border-white/15 text-sm">
               <div className="py-3.5 flex items-baseline justify-between gap-4">
@@ -356,7 +356,7 @@ export const HomePage: React.FC = () => {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/reservations"
-                className="px-5 py-2.5 rounded-lg bg-[#FCFBF8] text-[#1B3738] text-sm font-semibold hover:bg-[#F2E2B6] transition-colors whitespace-nowrap"
+                className="px-5 py-2.5 rounded-lg bg-[#FCFBF8] text-[#1B3738] dark:bg-[#F5F2EB] dark:text-[#09090B] text-sm font-semibold hover:bg-[#F2E2B6] transition-colors whitespace-nowrap"
               >
                 {t.home.bookTable}
               </Link>
@@ -378,35 +378,37 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Band 4: Visit Us (Map) & Guest Impressions */}
-      <section className="bg-[#F6F3EC] py-16 md:py-24">
+      <section className="bg-canvas py-10 md:py-24">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
             <div className="lg:col-span-5 flex flex-col justify-center">
-              <h2 className="font-display text-3xl md:text-4xl font-semibold text-[#1B3738]">
+              <h2 className="font-display text-2xl md:text-4xl font-semibold text-ink-strong">
                 {t.home.findUsHeading}
               </h2>
-              <p className="mt-2.5 text-base text-[#4A5656]">{t.home.findUsSub}</p>
+              <p className="mt-2 md:mt-2.5 text-sm md:text-base text-ink-muted">
+                {t.home.findUsSub}
+              </p>
 
-              <ul className="mt-6 space-y-4 text-sm md:text-base text-[#1D2828]">
+              <ul className="mt-6 space-y-4 text-sm md:text-base text-ink">
                 <li className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#6E1F2A] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-wine-ink shrink-0 mt-0.5" />
                   <span>
                     {lang === 'ur' ? settings.addressUr || settings.address : settings.address}
                   </span>
                 </li>
                 <li className="flex items-start gap-3 font-latin tabular-nums">
-                  <Phone className="w-5 h-5 text-[#6E1F2A] shrink-0 mt-0.5" />
+                  <Phone className="w-5 h-5 text-wine-ink shrink-0 mt-0.5" />
                   <div className="flex flex-wrap gap-x-4 gap-y-1">
                     <a
                       href={formatPhoneTel(settings.phonePrimary)}
-                      className="font-medium hover:text-[#315D5E] underline underline-offset-2"
+                      className="font-medium hover:text-brand-ink underline underline-offset-2"
                     >
                       {settings.phonePrimary}
                     </a>
                     {settings.phoneSecondary && (
                       <a
                         href={formatPhoneTel(settings.phoneSecondary)}
-                        className="font-medium hover:text-[#315D5E] underline underline-offset-2"
+                        className="font-medium hover:text-brand-ink underline underline-offset-2"
                       >
                         {settings.phoneSecondary}
                       </a>
@@ -414,13 +416,13 @@ export const HomePage: React.FC = () => {
                   </div>
                 </li>
                 <li className="flex items-start gap-3 font-latin">
-                  <Mail className="w-5 h-5 text-[#6E1F2A] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-wine-ink shrink-0 mt-0.5" />
                   <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                    <a href={`mailto:${settings.emailPrimary}`} className="hover:text-[#315D5E]">
+                    <a href={`mailto:${settings.emailPrimary}`} className="hover:text-brand-ink">
                       {settings.emailPrimary}
                     </a>
                     {settings.emailSecondary && (
-                      <a href={`mailto:${settings.emailSecondary}`} className="hover:text-[#315D5E]">
+                      <a href={`mailto:${settings.emailSecondary}`} className="hover:text-brand-ink">
                         {settings.emailSecondary}
                       </a>
                     )}
@@ -428,21 +430,21 @@ export const HomePage: React.FC = () => {
                 </li>
               </ul>
 
-              <p className="mt-5 text-sm font-medium text-[#315D5E]">{statusText}</p>
+              <p className="mt-5 text-sm font-medium text-brand-ink">{statusText}</p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover transition-colors"
                 >
                   <span>{t.home.getDirections}</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#315D5E]/35 text-[#1B3738] text-sm font-semibold hover:bg-[#E9F0EF] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-brand-line/35 text-ink-strong text-sm font-semibold hover:bg-surface-tint transition-colors"
                 >
                   {t.nav.contact}
                 </Link>
@@ -451,16 +453,16 @@ export const HomePage: React.FC = () => {
 
             <div className="lg:col-span-7">
               <LocationMap
-                className="h-[340px] md:h-[400px] lg:h-full lg:min-h-[380px]"
+                className="h-[240px] sm:h-[320px] md:h-[400px] lg:h-full lg:min-h-[380px]"
                 onPlaceUri={setPlaceUri}
               />
             </div>
           </div>
 
           {/* Guest reviews (owner-curated only) or concrete dining promises */}
-          <div className="mt-16 pt-12 border-t border-[#DED8CA]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <h3 className="font-display text-2xl md:text-3xl font-semibold text-[#1B3738]">
+          <div className="mt-10 md:mt-16 pt-8 md:pt-12 border-t border-line">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 md:gap-4 mb-6 md:mb-8">
+              <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink-strong">
                 {t.home.reviewsHeading}
               </h3>
               {settings.googleReviewUrl && (
@@ -468,7 +470,7 @@ export const HomePage: React.FC = () => {
                   href={settings.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#6E1F2A] hover:underline whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-wine-ink hover:underline whitespace-nowrap"
                 >
                   <span>{t.home.leaveReview}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -481,13 +483,13 @@ export const HomePage: React.FC = () => {
                 {publishedReviews.map((rev) => (
                   <figure
                     key={rev.id}
-                    className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 flex flex-col justify-between"
+                    className="bg-surface border border-line rounded-xl p-6 flex flex-col justify-between"
                   >
-                    <blockquote className="text-sm md:text-base text-[#1D2828] leading-relaxed">
+                    <blockquote className="text-sm md:text-base text-ink leading-relaxed">
                       “{rev.quote}”
                     </blockquote>
-                    <figcaption className="mt-5 pt-4 border-t border-[#EAE4D7] text-xs text-[#4A5656] flex items-center justify-between">
-                      <span className="font-semibold text-[#1B3738]">{rev.author}</span>
+                    <figcaption className="mt-5 pt-4 border-t border-line-soft text-xs text-ink-muted flex items-center justify-between">
+                      <span className="font-semibold text-ink-strong">{rev.author}</span>
                       <span className="font-latin tabular-nums">
                         {rev.rating}/5 · {rev.source}
                       </span>
@@ -497,14 +499,14 @@ export const HomePage: React.FC = () => {
               </div>
             ) : (
               <div>
-                <p className="text-base text-[#4A5656] max-w-2xl mb-8">{t.home.reviewsEmpty}</p>
+                <p className="text-base text-ink-muted max-w-2xl mb-8">{t.home.reviewsEmpty}</p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {t.home.promises.map((p, idx) => (
-                    <div key={p.title} className="pt-4 border-t border-[#DED8CA]">
-                      <p className="font-display text-lg font-semibold text-[#1B3738]">
+                    <div key={p.title} className="pt-4 border-t border-line">
+                      <p className="font-display text-lg font-semibold text-ink-strong">
                         0{idx + 1}. {p.title}
                       </p>
-                      <p className="mt-2 text-sm text-[#4A5656] leading-relaxed">{p.detail}</p>
+                      <p className="mt-2 text-sm text-ink-muted leading-relaxed">{p.detail}</p>
                     </div>
                   ))}
                 </div>

@@ -338,21 +338,21 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
       {/* Main Café Settings Form */}
       <form
         onSubmit={handleSaveSettings}
-        className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 space-y-6"
+        className="bg-surface border border-line rounded-xl p-6 space-y-6"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EAE4D7]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line-soft">
           <div>
-            <h2 className="font-display text-xl font-semibold text-[#1B3738]">
+            <h2 className="font-display text-xl font-semibold text-ink-strong">
               Café Details, Hours &amp; Announcement Banner
             </h2>
-            <p className="text-xs text-[#4A5656] mt-0.5">
+            <p className="text-xs text-ink-muted mt-0.5">
               Updates apply immediately across the header, footer, WhatsApp order links, and Contact page.
             </p>
           </div>
           <button
             type="submit"
             disabled={savingSettings}
-            className="px-5 py-2.5 rounded-lg bg-[#C24112] text-white text-sm font-semibold hover:bg-[#A4350C] disabled:opacity-50 cursor-pointer"
+            className="px-5 py-2.5 rounded-lg bg-flame text-white text-sm font-semibold hover:bg-flame-hover disabled:opacity-50 cursor-pointer"
           >
             {savingSettings ? 'Saving...' : 'Save Settings'}
           </button>
@@ -360,18 +360,18 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
 
         {/* Announcement Banner */}
         <div className="space-y-3">
-          <label className="inline-flex items-center gap-2 text-sm font-semibold text-[#1B3738] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-sm font-semibold text-ink-strong cursor-pointer">
             <input
               type="checkbox"
               checked={form.bannerEnabled}
               onChange={(e) => setForm({ ...form, bannerEnabled: e.target.checked })}
-              className="w-4 h-4 accent-[#315D5E]"
+              className="w-4 h-4 accent-brand-btn"
             />
             <span>Show top announcement / offers banner</span>
           </label>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+              <label className="block text-xs font-semibold text-ink-muted mb-1">
                 Banner Text (English)
               </label>
               <input
@@ -379,11 +379,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                 maxLength={FIELD_LIMITS.bannerText}
                 value={form.bannerText || ''}
                 onChange={(e) => setForm({ ...form, bannerText: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+              <label className="block text-xs font-semibold text-ink-muted mb-1">
                 Banner Text (Urdu)
               </label>
               <input
@@ -392,16 +392,16 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                 maxLength={FIELD_LIMITS.bannerTextUr}
                 value={form.bannerTextUr || ''}
                 onChange={(e) => setForm({ ...form, bannerTextUr: e.target.value })}
-                className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
               />
             </div>
           </div>
         </div>
 
         {/* Contact & Address */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-[#EAE4D7]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 border-t border-line-soft">
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Primary Phone *
             </label>
             <input
@@ -410,11 +410,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               maxLength={30}
               value={form.phonePrimary}
               onChange={(e) => setForm({ ...form, phonePrimary: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm tabular-nums"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Secondary Phone
             </label>
             <input
@@ -422,11 +422,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               maxLength={30}
               value={form.phoneSecondary || ''}
               onChange={(e) => setForm({ ...form, phoneSecondary: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm tabular-nums"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               WhatsApp Order Number * (digits, e.g. 923289780459)
             </label>
             <input
@@ -435,11 +435,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               maxLength={24}
               value={form.whatsappNumber}
               onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm tabular-nums"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm tabular-nums"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Primary Email *
             </label>
             <input
@@ -448,11 +448,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               maxLength={120}
               value={form.emailPrimary}
               onChange={(e) => setForm({ ...form, emailPrimary: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Secondary Email
             </label>
             <input
@@ -460,25 +460,25 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               maxLength={120}
               value={form.emailSecondary || ''}
               onChange={(e) => setForm({ ...form, emailSecondary: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">Brand Name *</label>
+            <label className="block text-xs font-semibold text-ink-muted mb-1">Brand Name *</label>
             <input
               type="text"
               required
               maxLength={120}
               value={form.brandName}
               onChange={(e) => setForm({ ...form, brandName: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Address (English) *
             </label>
             <input
@@ -487,11 +487,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               maxLength={240}
               value={form.address}
               onChange={(e) => setForm({ ...form, address: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Address (Urdu)
             </label>
             <input
@@ -500,15 +500,15 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               maxLength={300}
               value={form.addressUr || ''}
               onChange={(e) => setForm({ ...form, addressUr: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
         </div>
 
         {/* Opening Hours */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#EAE4D7]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-line-soft">
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Opening Time (PKT)
             </label>
             <input
@@ -516,11 +516,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               required
               value={form.openTime}
               onChange={(e) => setForm({ ...form, openTime: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Closing Time (PKT)
             </label>
             <input
@@ -528,17 +528,17 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               required
               value={form.closeTime}
               onChange={(e) => setForm({ ...form, closeTime: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Weekly Off Day
             </label>
             <select
               value={form.closedDay}
               onChange={(e) => setForm({ ...form, closedDay: e.target.value as DayOfWeek })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             >
               {DAYS.map((d) => (
                 <option key={d} value={d}>
@@ -550,9 +550,9 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
         </div>
 
         {/* Social & Google Review URLs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#EAE4D7]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-line-soft">
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Instagram URL (https://)
             </label>
             <input
@@ -561,11 +561,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               placeholder="https://instagram.com/..."
               value={form.instagramUrl || ''}
               onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Facebook URL (https://)
             </label>
             <input
@@ -574,11 +574,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               placeholder="https://facebook.com/..."
               value={form.facebookUrl || ''}
               onChange={(e) => setForm({ ...form, facebookUrl: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               TikTok URL (https://)
             </label>
             <input
@@ -587,11 +587,11 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               placeholder="https://tiktok.com/@..."
               value={form.tiktokUrl || ''}
               onChange={(e) => setForm({ ...form, tiktokUrl: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Google Review Link (https://)
             </label>
             <input
@@ -600,22 +600,22 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               placeholder="https://g.page/r/..."
               value={form.googleReviewUrl || ''}
               onChange={(e) => setForm({ ...form, googleReviewUrl: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
         </div>
 
         {/* Delivery Zones */}
-        <div className="pt-2 border-t border-[#EAE4D7] space-y-3">
+        <div className="pt-2 border-t border-line-soft space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-semibold text-[#1B3738]">
+            <h3 className="text-sm font-semibold text-ink-strong">
               Delivery Zones ({form.deliveryZones.length}/{FIELD_LIMITS.maxZones})
             </h3>
             <button
               type="button"
               disabled={form.deliveryZones.length >= FIELD_LIMITS.maxZones}
               onClick={handleAddZone}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#315D5E]/40 text-xs font-semibold text-[#1B3738] hover:bg-[#E9F0EF] disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-brand-line/40 text-xs font-semibold text-ink-strong hover:bg-surface-tint disabled:opacity-40 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Zone</span>
@@ -625,14 +625,14 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
             {form.deliveryZones.map((zone, idx) => (
               <div
                 key={zone.id || idx}
-                className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center bg-[#F6F3EC] p-3 rounded-lg border border-[#EAE4D7]"
+                className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center bg-canvas p-3 rounded-lg border border-line-soft"
               >
                 <input
                   type="text"
                   placeholder="Area name (e.g. Sector G-15)"
                   value={zone.name}
                   onChange={(e) => handleZoneChange(idx, { name: e.target.value })}
-                  className="md:col-span-4 px-2.5 py-1.5 rounded-md bg-[#FCFBF8] border border-[#DED8CA] text-sm"
+                  className="md:col-span-4 px-2.5 py-1.5 rounded-md bg-surface border border-line text-sm"
                 />
                 <input
                   type="number"
@@ -641,7 +641,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                   aria-label="Delivery fee PKR"
                   value={zone.feePkr}
                   onChange={(e) => handleZoneChange(idx, { feePkr: Number(e.target.value) })}
-                  className="md:col-span-2 px-2.5 py-1.5 rounded-md bg-[#FCFBF8] border border-[#DED8CA] text-sm tabular-nums"
+                  className="md:col-span-2 px-2.5 py-1.5 rounded-md bg-surface border border-line text-sm tabular-nums"
                 />
                 <input
                   type="number"
@@ -650,7 +650,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                   aria-label="Minimum order PKR"
                   value={zone.minOrderPkr}
                   onChange={(e) => handleZoneChange(idx, { minOrderPkr: Number(e.target.value) })}
-                  className="md:col-span-2 px-2.5 py-1.5 rounded-md bg-[#FCFBF8] border border-[#DED8CA] text-sm tabular-nums"
+                  className="md:col-span-2 px-2.5 py-1.5 rounded-md bg-surface border border-line text-sm tabular-nums"
                 />
                 <input
                   type="text"
@@ -658,14 +658,14 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                   aria-label="Estimated delivery time"
                   value={zone.etaMinutes}
                   onChange={(e) => handleZoneChange(idx, { etaMinutes: e.target.value })}
-                  className="md:col-span-3 px-2.5 py-1.5 rounded-md bg-[#FCFBF8] border border-[#DED8CA] text-sm"
+                  className="md:col-span-3 px-2.5 py-1.5 rounded-md bg-surface border border-line text-sm"
                 />
                 <div className="md:col-span-1 flex justify-end">
                   <button
                     type="button"
                     onClick={() => handleRemoveZone(idx)}
                     aria-label={`Remove zone ${zone.name}`}
-                    className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer"
+                    className="w-8 h-8 inline-flex items-center justify-center rounded-md text-wine-ink hover:bg-wine-btn/15 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -673,35 +673,35 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               </div>
             ))}
           </div>
-          <p className="text-xs text-[#4A5656]">
+          <p className="text-xs text-ink-muted">
             Columns: Area name · Delivery fee (PKR) · Minimum order (PKR) · Estimated time.
           </p>
         </div>
       </form>
 
       {/* Gallery Manager */}
-      <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 space-y-5">
-        <h2 className="font-display text-xl font-semibold text-[#1B3738]">Gallery Photos</h2>
+      <div className="bg-surface border border-line rounded-xl p-6 space-y-5">
+        <h2 className="font-display text-xl font-semibold text-ink-strong">Gallery Photos</h2>
         <form onSubmit={handleAddPhoto} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
           <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">Title *</label>
+            <label className="block text-xs font-semibold text-ink-muted mb-1">Title *</label>
             <input
               type="text"
               required
               maxLength={120}
               value={newPhoto.title}
               onChange={(e) => setNewPhoto({ ...newPhoto, title: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">Category</label>
+            <label className="block text-xs font-semibold text-ink-muted mb-1">Category</label>
             <select
               value={newPhoto.category}
               onChange={(e) =>
                 setNewPhoto({ ...newPhoto, category: e.target.value as GalleryCategory })
               }
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             >
               {GALLERY_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -711,7 +711,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
             </select>
           </div>
           <div className="md:col-span-5">
-            <label className="block text-xs font-semibold text-[#4A5656] mb-1">
+            <label className="block text-xs font-semibold text-ink-muted mb-1">
               Image URL (https:// or bundled path) *
             </label>
             <input
@@ -721,7 +721,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               list="bundled-gallery-photos"
               value={newPhoto.imageUrl}
               onChange={(e) => setNewPhoto({ ...newPhoto, imageUrl: e.target.value })}
-              className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
             <datalist id="bundled-gallery-photos">
               {BUNDLED_PHOTO_OPTIONS.filter((o) => o.value).map((o) => (
@@ -735,7 +735,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
             <button
               type="submit"
               disabled={savingPhoto}
-              className="w-full px-4 py-2 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] disabled:opacity-50 cursor-pointer"
+              className="w-full px-4 py-2 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-50 cursor-pointer"
             >
               {savingPhoto ? 'Adding...' : 'Add Photo'}
             </button>
@@ -746,9 +746,9 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
           {gallery.map((photo) => (
             <div
               key={photo.id}
-              className="border border-[#DED8CA] rounded-lg overflow-hidden bg-[#F6F3EC] flex flex-col"
+              className="border border-line rounded-lg overflow-hidden bg-canvas flex flex-col"
             >
-              <div className="aspect-[16/10] bg-[#1B3738]">
+              <div className="aspect-[16/10] bg-band-muted">
                 <SafeImage
                   src={photo.imageUrl}
                   alt={photo.alt}
@@ -757,22 +757,22 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               </div>
               <div className="p-3 flex items-center justify-between gap-2 text-xs">
                 <div className="min-w-0">
-                  <p className="font-semibold text-[#1B3738] truncate">{photo.title}</p>
-                  <p className="text-[#4A5656]">{photo.category}</p>
+                  <p className="font-semibold text-ink-strong truncate">{photo.title}</p>
+                  <p className="text-ink-muted">{photo.category}</p>
                 </div>
                 {confirmDeletePhotoId === photo.id ? (
                   <div className="inline-flex items-center gap-1 shrink-0">
                     <button
                       type="button"
                       onClick={() => void handleDeletePhoto(photo.id)}
-                      className="px-2 py-1 rounded bg-[#6E1F2A] text-white font-semibold cursor-pointer"
+                      className="px-2 py-1 rounded bg-wine-btn text-white font-semibold cursor-pointer"
                     >
                       Remove
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDeletePhotoId(null)}
-                      className="px-1.5 py-1 text-[#4A5656] cursor-pointer"
+                      className="px-1.5 py-1 text-ink-muted cursor-pointer"
                     >
                       No
                     </button>
@@ -782,7 +782,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                     type="button"
                     onClick={() => setConfirmDeletePhotoId(photo.id)}
                     aria-label={`Remove ${photo.title}`}
-                    className="p-1.5 rounded text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer shrink-0"
+                    className="p-1.5 rounded text-wine-ink hover:bg-wine-btn/15 cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -794,12 +794,12 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
       </div>
 
       {/* Curated Guest Reviews */}
-      <div className="bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 space-y-5">
+      <div className="bg-surface border border-line rounded-xl p-6 space-y-5">
         <div>
-          <h2 className="font-display text-xl font-semibold text-[#1B3738]">
+          <h2 className="font-display text-xl font-semibold text-ink-strong">
             Curated Guest Reviews
           </h2>
-          <p className="text-xs text-[#4A5656] mt-0.5">
+          <p className="text-xs text-ink-muted mt-0.5">
             Add real verified reviews from your Google Business Profile. Published reviews appear on the Home page.
           </p>
         </div>
@@ -813,7 +813,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               placeholder="Guest name *"
               value={newReview.author}
               onChange={(e) => setNewReview({ ...newReview, author: e.target.value })}
-              className="sm:col-span-2 px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="sm:col-span-2 px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
             <input
               type="text"
@@ -821,13 +821,13 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
               placeholder="Source (e.g. Google)"
               value={newReview.source}
               onChange={(e) => setNewReview({ ...newReview, source: e.target.value })}
-              className="px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             />
             <select
               value={newReview.rating}
               onChange={(e) => setNewReview({ ...newReview, rating: Number(e.target.value) })}
               aria-label="Star rating"
-              className="px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+              className="px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
             >
               {[5, 4, 3, 2, 1].map((r) => (
                 <option key={r} value={r}>
@@ -843,29 +843,29 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
             placeholder="Paste the verified guest quote..."
             value={newReview.quote}
             onChange={(e) => setNewReview({ ...newReview, quote: e.target.value })}
-            className="w-full px-3 py-2 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm"
+            className="w-full px-3 py-2 rounded-lg bg-canvas border border-line text-sm"
           />
           <button
             type="submit"
             disabled={savingReview}
-            className="px-4 py-2 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] disabled:opacity-50 cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-50 cursor-pointer"
           >
             {savingReview ? 'Saving...' : 'Add Guest Review'}
           </button>
         </form>
 
         {reviews.length === 0 ? (
-          <p className="text-sm text-[#4A5656] py-3">
+          <p className="text-sm text-ink-muted py-3">
             No curated reviews added yet. The Home page currently shows your three café promises and a link to leave a Google review.
           </p>
         ) : (
-          <div className="divide-y divide-[#EAE4D7] border-t border-[#EAE4D7]">
+          <div className="divide-y divide-line-soft border-t border-line-soft">
             {reviews.map((rev) => (
               <div key={rev.id} className="py-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="text-sm">
-                  <p className="text-[#1D2828]">“{rev.quote}”</p>
-                  <p className="text-xs text-[#4A5656] mt-1">
-                    <span className="font-semibold text-[#1B3738]">{rev.author}</span> ·{' '}
+                  <p className="text-ink">“{rev.quote}”</p>
+                  <p className="text-xs text-ink-muted mt-1">
+                    <span className="font-semibold text-ink-strong">{rev.author}</span> ·{' '}
                     {rev.rating}/5 · {rev.source}
                   </p>
                 </div>
@@ -875,8 +875,8 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                     onClick={() => void handleToggleReview(rev)}
                     className={`px-2.5 py-1 rounded-md text-xs font-semibold border cursor-pointer ${
                       rev.published
-                        ? 'bg-[#E9F0EF] border-[#315D5E]/35 text-[#1B3738]'
-                        : 'bg-[#F6F3EC] border-[#DED8CA] text-[#4A5656]'
+                        ? 'bg-surface-tint border-brand-line/35 text-ink-strong'
+                        : 'bg-canvas border-line text-ink-muted'
                     }`}
                   >
                     {rev.published ? 'Published' : 'Hidden'}
@@ -886,14 +886,14 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                       <button
                         type="button"
                         onClick={() => void handleDeleteReview(rev.id)}
-                        className="px-2.5 py-1 rounded-md bg-[#6E1F2A] text-white text-xs font-semibold cursor-pointer"
+                        className="px-2.5 py-1 rounded-md bg-wine-btn text-white text-xs font-semibold cursor-pointer"
                       >
                         Delete
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteReviewId(null)}
-                        className="text-xs text-[#4A5656] cursor-pointer"
+                        className="text-xs text-ink-muted cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -903,7 +903,7 @@ export const AdminSettingsTab: React.FC<AdminSettingsTabProps> = ({
                       type="button"
                       onClick={() => setConfirmDeleteReviewId(rev.id)}
                       aria-label={`Delete review by ${rev.author}`}
-                      className="p-1.5 rounded text-[#6E1F2A] hover:bg-[#6E1F2A]/10 cursor-pointer"
+                      className="p-1.5 rounded text-wine-ink hover:bg-wine-btn/15 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

@@ -2,8 +2,13 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Maza Wok" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>Maza Wok – Chinese &amp; Thai Café | G-15 Islamabad</title>
     <meta
       name="description"
@@ -14,6 +19,17 @@
       content="Chinese restaurant G-15 Islamabad, Thai food Islamabad, Maza Wok, chow mein G-15 Islamabad, chicken momos, dumplings, RTA Plaza G-15 Markaz"
     />
     <meta name="theme-color" content="#1B3738" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('mazawok_theme_v1') === 'dark') {
+            document.documentElement.classList.add('dark');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#09090B');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:type" content="restaurant" />
     <meta property="og:site_name" content="Maza Wok – Chinese &amp; Thai Café" />
     <meta property="og:title" content="Maza Wok – Chinese &amp; Thai Café | G-15 Islamabad" />
@@ -78,7 +94,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F6F3EC] text-[#1D2828] antialiased selection:bg-[#315D5E] selection:text-[#FAF7F0]">
+  <body class="bg-canvas text-ink antialiased selection:bg-brand-btn selection:text-[#FAF7F0]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

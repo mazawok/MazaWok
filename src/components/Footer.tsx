@@ -5,6 +5,8 @@ import { ASSETS } from '../data/assets';
 import { formatPhoneTel, formatTime12h, getOpenStatus } from '../lib/helpers';
 import { Link } from '../lib/router';
 import { WhatsAppIcon } from './BrandIcons';
+import { PWAInstallButton } from './PWAInstallButton';
+import { ThemeToggle } from './ThemeToggle';
 
 export const Footer: React.FC = () => {
   const { t, lang, toggleLang, settings } = useApp();
@@ -19,8 +21,8 @@ export const Footer: React.FC = () => {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#1B3738] text-[#E6ECEB] pb-20 md:pb-0">
-      <div className="max-w-6xl mx-auto px-4 md:px-6 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+    <footer className="bg-band-deep text-[#E6ECEB] border-t border-transparent dark:border-line pb-[calc(9.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-14 grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10">
         {/* Brand column */}
         <div className="md:col-span-4 space-y-4">
           <div className="flex items-center gap-4">
@@ -41,8 +43,8 @@ export const Footer: React.FC = () => {
 
         {/* Explore */}
         <div className="md:col-span-2">
-          <h2 className="text-sm font-semibold text-[#F2E2B6] mb-4">{t.footer.quickLinks}</h2>
-          <ul className="space-y-2.5 text-sm text-[#D1DEDC]">
+          <h2 className="text-sm font-semibold text-[#F2E2B6] mb-3 md:mb-4">{t.footer.quickLinks}</h2>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 md:block gap-x-4 gap-y-2 md:space-y-2.5 text-sm text-[#D1DEDC]">
             <li>
               <Link to="/menu" className="hover:text-white transition-colors">
                 {t.nav.menu}
@@ -163,7 +165,9 @@ export const Footer: React.FC = () => {
           <p>
             © {year} Maza Wok – Chinese &amp; Thai Café. {t.footer.rights}
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-4 md:pe-44 2xl:pe-0">
+            <PWAInstallButton variant="utility" />
+            <ThemeToggle variant="utility" />
             <button
               type="button"
               onClick={toggleLang}

@@ -2,17 +2,23 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 
 interface RouterContextValue {
   path: string;
+  hash: string;
   navigate: (to: string, opts?: { replace?: boolean; hash?: string }) => void;
 }
 
 const RouterContext = createContext<RouterContextValue>({
   path: '/',
+  hash: '',
   navigate: () => {},
 });
 
 function normalizePath(raw: string): string {
   const clean = raw.split('?')[0].split('#')[0].replace(/\/+$/, '');
   return clean || '/';
+}
+
+function readHash(): string {
+  return window.location.hash.replace(/^#/, '');
 }
 
 const SEO_META: Record<string, { title: string; description: string }> = {
@@ -98,38 +104,61 @@ function updateMetaTags(path: string): void {
 
 export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [path, setPath] = useState<string>(() => normalizePath(window.location.pathname));
+  const [hash, setHash] = useState<string>(() => readHash());
 
   useEffect(() => {
     updateMetaTags(path);
   }, [path]);
 
   useEffect(() => {
-    const onPopState = () => {
+    const sync = () => {
       setPath(normalizePath(window.location.pathname));
+      setHash(readHash());
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!hash) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [path, hash]);
 
   const navigate = useCallback((to: string, opts?: { replace?: boolean; hash?: string }) => {
     const target = normalizePath(to);
-    const fullUrl = opts?.hash ? `${target}#${opts.hash}` : target;
+    const nextHash = (opts?.hash ?? '').replace(/^#/, '');
+    const fullUrl = nextHash ? `${target}#${nextHash}` : target;
+    const currentPath = normalizePath(window.location.pathname);
+    const currentHash = readHash();
+
     if (opts?.replace) {
       window.history.replaceState(null, '', fullUrl);
-    } else if (target !== normalizePath(window.location.pathname) || opts?.hash) {
+    } else if (target !== currentPath || nextHash !== currentHash) {
       window.history.pushState(null, '', fullUrl);
     }
+
     setPath(target);
-    if (opts?.hash) {
+    setHash(nextHash);
+
+    if (nextHash) {
       window.setTimeout(() => {
-        document.getElementById(opts.hash!)?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+        document.getElementById(nextHash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, []);
 
-  return <RouterContext.Provider value={{ path, navigate }}>{children}</RouterContext.Provider>;
+  return (
+    <RouterContext.Provider value={{ path, hash, navigate }}>{children}</RouterContext.Provider>
+  );
 };
 
 export function useRouter(): RouterContextValue {

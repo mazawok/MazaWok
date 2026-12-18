@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
+import { CalendarDays, Clock, ExternalLink, Info, Mail, MapPin, Phone } from 'lucide-react';
 import { WhatsAppIcon } from '../components/BrandIcons';
 import { LocationMap } from '../components/LocationMap';
 import { useApp } from '../context/AppContext';
@@ -13,6 +13,7 @@ import {
   getDirectionsUrl,
   getOpenStatus,
 } from '../lib/helpers';
+import { Link } from '../lib/router';
 import { FIELD_LIMITS } from '../types';
 
 export const ContactPage: React.FC = () => {
@@ -87,45 +88,47 @@ export const ContactPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#F6F3EC] min-h-screen">
-      <section className="bg-[#1B3738] text-[#FAF7F0] py-12 md:py-16">
+    <div className="bg-canvas min-h-screen">
+      <section className="bg-band-deep text-[#FAF7F0] border-b border-transparent dark:border-line py-7 md:py-16">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
-          <h1 className="font-display text-3xl md:text-5xl font-semibold tracking-tight">
+          <h1 className="font-display text-2xl md:text-5xl font-semibold tracking-tight">
             {t.contact.heading}
           </h1>
-          <p className="mt-2.5 text-base text-[#D7E2E0] max-w-xl">{t.contact.subcopy}</p>
+          <p className="mt-1.5 md:mt-2.5 text-sm md:text-base text-[#D7E2E0] max-w-xl">
+            {t.contact.subcopy}
+          </p>
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 md:px-6 py-12 md:py-16 space-y-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="max-w-6xl mx-auto px-4 md:px-6 py-6 md:py-16 space-y-8 md:space-y-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
           {/* Details */}
           <div className="lg:col-span-5 space-y-6">
-            <dl className="divide-y divide-[#DED8CA] border-y border-[#DED8CA]">
+            <dl className="divide-y divide-line border-y border-line">
               <div className="py-4 flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-[#6E1F2A] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-wine-ink shrink-0 mt-0.5" />
                 <div>
-                  <dt className="text-xs font-semibold text-[#4A5656]">{t.contact.addressLabel}</dt>
-                  <dd className="text-base text-[#1D2828] mt-0.5">
+                  <dt className="text-xs font-semibold text-ink-muted">{t.contact.addressLabel}</dt>
+                  <dd className="text-base text-ink mt-0.5">
                     {lang === 'ur' ? settings.addressUr || settings.address : settings.address}
                   </dd>
                 </div>
               </div>
               <div className="py-4 flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#6E1F2A] shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-wine-ink shrink-0 mt-0.5" />
                 <div>
-                  <dt className="text-xs font-semibold text-[#4A5656]">{t.contact.phonesLabel}</dt>
-                  <dd className="text-base text-[#1D2828] mt-0.5 font-latin tabular-nums flex flex-wrap gap-x-4 gap-y-1">
+                  <dt className="text-xs font-semibold text-ink-muted">{t.contact.phonesLabel}</dt>
+                  <dd className="text-base text-ink mt-0.5 font-latin tabular-nums flex flex-wrap gap-x-4 gap-y-1">
                     <a
                       href={formatPhoneTel(settings.phonePrimary)}
-                      className="font-medium hover:text-[#315D5E] underline underline-offset-2"
+                      className="font-medium hover:text-brand-ink underline underline-offset-2"
                     >
                       {settings.phonePrimary}
                     </a>
                     {settings.phoneSecondary && (
                       <a
                         href={formatPhoneTel(settings.phoneSecondary)}
-                        className="font-medium hover:text-[#315D5E] underline underline-offset-2"
+                        className="font-medium hover:text-brand-ink underline underline-offset-2"
                       >
                         {settings.phoneSecondary}
                       </a>
@@ -134,15 +137,15 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
               <div className="py-4 flex items-start gap-3">
-                <Mail className="w-5 h-5 text-[#6E1F2A] shrink-0 mt-0.5" />
+                <Mail className="w-5 h-5 text-wine-ink shrink-0 mt-0.5" />
                 <div>
-                  <dt className="text-xs font-semibold text-[#4A5656]">{t.contact.emailsLabel}</dt>
-                  <dd className="text-sm text-[#1D2828] mt-0.5 font-latin flex flex-col gap-0.5 break-all">
-                    <a href={`mailto:${settings.emailPrimary}`} className="hover:text-[#315D5E]">
+                  <dt className="text-xs font-semibold text-ink-muted">{t.contact.emailsLabel}</dt>
+                  <dd className="text-sm text-ink mt-0.5 font-latin flex flex-col gap-0.5 break-all">
+                    <a href={`mailto:${settings.emailPrimary}`} className="hover:text-brand-ink">
                       {settings.emailPrimary}
                     </a>
                     {settings.emailSecondary && (
-                      <a href={`mailto:${settings.emailSecondary}`} className="hover:text-[#315D5E]">
+                      <a href={`mailto:${settings.emailSecondary}`} className="hover:text-brand-ink">
                         {settings.emailSecondary}
                       </a>
                     )}
@@ -150,13 +153,13 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
               <div className="py-4 flex items-start gap-3">
-                <Clock className="w-5 h-5 text-[#6E1F2A] shrink-0 mt-0.5" />
+                <Clock className="w-5 h-5 text-wine-ink shrink-0 mt-0.5" />
                 <div>
-                  <dt className="text-xs font-semibold text-[#4A5656]">{t.contact.hoursLabel}</dt>
-                  <dd className="text-base text-[#1D2828] mt-0.5 font-latin tabular-nums">
+                  <dt className="text-xs font-semibold text-ink-muted">{t.contact.hoursLabel}</dt>
+                  <dd className="text-base text-ink mt-0.5 font-latin tabular-nums">
                     {formatTime12h(settings.openTime)} – {formatTime12h(settings.closeTime)} (PKT)
                   </dd>
-                  <dd className="text-xs font-medium text-[#315D5E] mt-1">
+                  <dd className="text-xs font-medium text-brand-ink mt-1">
                     {status.isClosedDay
                       ? t.status.closedToday
                       : status.isOpen
@@ -171,29 +174,47 @@ export const ContactPage: React.FC = () => {
               </div>
             </dl>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3">
               <a
                 href={chatUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C24112] text-white text-sm font-semibold hover:bg-[#A4350C]"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-xl sm:rounded-lg bg-flame text-white text-xs sm:text-sm font-semibold hover:bg-flame-hover whitespace-nowrap"
               >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>{t.contact.chatWhatsapp}</span>
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span className="truncate">{t.contact.chatWhatsapp}</span>
               </a>
               <a
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#315D5E]/40 text-[#1B3738] text-sm font-semibold hover:bg-[#E9F0EF]"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2.5 min-h-[44px] rounded-xl sm:rounded-lg border border-brand-line/40 text-ink-strong text-xs sm:text-sm font-semibold hover:bg-surface-tint whitespace-nowrap"
               >
-                <span>{t.contact.directionsBtn}</span>
-                <ExternalLink className="w-4 h-4" />
+                <span className="truncate">{t.contact.directionsBtn}</span>
+                <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               </a>
             </div>
 
+            {/* Quick app links on mobile (replaces removed mobile drawer links) */}
+            <div className="md:hidden grid grid-cols-2 gap-2.5">
+              <Link
+                to="/reservations"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-xl bg-surface border border-line text-xs font-semibold text-ink-strong active:bg-surface-tint transition-colors"
+              >
+                <CalendarDays className="w-4 h-4 text-wine-ink shrink-0" />
+                <span className="truncate">{t.nav.reservations}</span>
+              </Link>
+              <Link
+                to="/about"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-xl bg-surface border border-line text-xs font-semibold text-ink-strong active:bg-surface-tint transition-colors"
+              >
+                <Info className="w-4 h-4 text-brand-ink shrink-0" />
+                <span className="truncate">{t.nav.about}</span>
+              </Link>
+            </div>
+
             {/* Optional WhatsApp updates opt-in */}
-            <div className="bg-[#315D5E] text-[#FAF7F0] rounded-xl p-5 space-y-2">
+            <div className="bg-band-brand text-[#FAF7F0] border border-transparent dark:border-line rounded-2xl md:rounded-xl p-4 sm:p-5 space-y-2">
               <h2 className="font-display text-lg font-semibold text-[#F2E2B6]">
                 {t.contact.broadcastTitle}
               </h2>
@@ -211,22 +232,22 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Contact enquiry form */}
-          <div className="lg:col-span-7 bg-[#FCFBF8] border border-[#DED8CA] rounded-xl p-6 md:p-8">
-            <h2 className="font-display text-2xl font-semibold text-[#1B3738]">
+          <div className="lg:col-span-7 bg-surface border border-line rounded-2xl md:rounded-xl p-4 sm:p-6 md:p-8">
+            <h2 className="font-display text-2xl font-semibold text-ink-strong">
               {t.contact.formTitle}
             </h2>
-            <p className="text-sm text-[#4A5656] mt-1 mb-6">{t.contact.formSub}</p>
+            <p className="text-sm text-ink-muted mt-1 mb-6">{t.contact.formSub}</p>
 
             {sent ? (
               <div className="py-6 space-y-3">
-                <p className="font-display text-xl font-semibold text-[#315D5E]">
+                <p className="font-display text-xl font-semibold text-brand-ink">
                   {t.contact.sentTitle}
                 </p>
-                <p className="text-base text-[#4A5656]">{t.contact.sentBody}</p>
+                <p className="text-base text-ink-muted">{t.contact.sentBody}</p>
                 <button
                   type="button"
                   onClick={() => setSent(false)}
-                  className="text-sm font-semibold text-[#6E1F2A] hover:underline cursor-pointer pt-2"
+                  className="text-sm font-semibold text-wine-ink hover:underline cursor-pointer pt-2"
                 >
                   {t.contact.sendAnother}
                 </button>
@@ -256,7 +277,7 @@ export const ContactPage: React.FC = () => {
                       maxLength={FIELD_LIMITS.customerName}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm focus:outline-none focus:border-[#315D5E]"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm focus:outline-none focus:border-brand-line"
                     />
                   </div>
                   <div>
@@ -271,7 +292,7 @@ export const ContactPage: React.FC = () => {
                       placeholder="03XX-XXXXXXX"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm font-latin focus:outline-none focus:border-[#315D5E]"
+                      className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm font-latin focus:outline-none focus:border-brand-line"
                     />
                   </div>
                 </div>
@@ -286,18 +307,18 @@ export const ContactPage: React.FC = () => {
                     maxLength={FIELD_LIMITS.message}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-[#F6F3EC] border border-[#DED8CA] text-sm focus:outline-none focus:border-[#315D5E]"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-canvas border border-line text-sm focus:outline-none focus:border-brand-line"
                   />
                 </div>
                 {errorMsg && (
-                  <p role="alert" className="text-sm font-medium text-[#6E1F2A]">
+                  <p role="alert" className="text-sm font-medium text-wine-ink">
                     {errorMsg}
                   </p>
                 )}
                 <button
                   type="submit"
                   disabled={sending}
-                  className="px-6 py-3 rounded-lg bg-[#315D5E] text-white text-sm font-semibold hover:bg-[#264B4C] disabled:opacity-50 transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3 min-h-[46px] rounded-xl sm:rounded-lg bg-brand-btn text-white text-sm font-semibold hover:bg-brand-hover disabled:opacity-50 transition-colors cursor-pointer"
                 >
                   {sending ? t.contact.sending : t.contact.send}
                 </button>
@@ -306,8 +327,36 @@ export const ContactPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Embedded Google Map */}
-        <LocationMap className="h-[380px] md:h-[440px]" onPlaceUri={setPlaceUri} />
+        {/* Dedicated Location & Embedded Google Map section (targeted by bottom dock Location tab) */}
+        <section
+          id="location"
+          className="scroll-mt-[calc(64px+env(safe-area-inset-top,0px))] md:scroll-mt-20 space-y-3"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 className="font-display text-2xl md:text-3xl font-semibold text-ink-strong flex items-center gap-2">
+                <MapPin className="w-5 h-5 md:w-6 md:h-6 text-wine-ink shrink-0" />
+                <span>{lang === 'ur' ? 'ہمارا مقام' : 'Our Location'}</span>
+              </h2>
+              <p className="text-sm text-ink-muted mt-1">
+                {lang === 'ur' ? settings.addressUr || settings.address : settings.address}
+              </p>
+            </div>
+            <a
+              href={directionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline underline-offset-4 self-start sm:self-auto whitespace-nowrap"
+            >
+              <span>{t.contact.directionsBtn}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <LocationMap
+            className="h-[280px] sm:h-[360px] md:h-[440px]"
+            onPlaceUri={setPlaceUri}
+          />
+        </section>
       </div>
     </div>
   );
