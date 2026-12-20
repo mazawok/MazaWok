@@ -63,7 +63,7 @@ BUSINESS DETAILS:
 - Primary Phone / WhatsApp: 0328-9780459 (WhatsApp: +92 328 9780459)
 - Secondary Phone: 0318-5634400
 - Emails: info@mazawok.com | mazawok@gmail.com
-- Hours: 12:00 PM – 12:00 AM (PKT), Open daily (Closed day: None)
+- Hours: 12:00 PM – 2:00 AM (PKT), Open daily (Closed day: None)
 - Service Types: Dine-in, Takeaway, Delivery (ordered via WhatsApp)
 - Payment: Cash on Delivery / Pay at Café (no online card payments yet)
 - Portion Guide: Single serves 1 person; Family serves 3–4 people. All prices are in PKR.
@@ -254,7 +254,7 @@ async function fetchLiveCatalog(): Promise<string> {
   const emailPrimary = String(settings?.emailPrimary || 'info@mazawok.com');
   const emailSecondary = String(settings?.emailSecondary ?? 'mazawok@gmail.com');
   const openTime = formatTime12h(String(settings?.openTime || '12:00'));
-  const closeTime = formatTime12h(String(settings?.closeTime || '00:00'));
+  const closeTime = formatTime12h(String(settings?.closeTime || '02:00'));
   const closedDay = String(settings?.closedDay || 'None');
 
   const lines: string[] = [

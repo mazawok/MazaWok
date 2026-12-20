@@ -11,7 +11,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   emailPrimary: 'info@mazawok.com',
   emailSecondary: 'mazawok@gmail.com',
   openTime: '12:00',
-  closeTime: '00:00',
+  closeTime: '02:00',
   closedDay: 'None',
   bannerEnabled: true,
   bannerText: 'Freshly tossed Chinese & Thai in G-15 Markaz · Order directly on WhatsApp for delivery or takeaway',
